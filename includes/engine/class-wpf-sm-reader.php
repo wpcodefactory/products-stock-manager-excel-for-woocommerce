@@ -316,7 +316,7 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 				$rows[ $line ] = array_map(
 					function ( $c ) {
 						$c = (string) $c;
-						if ( '' !== $c && ! seems_utf8( $c ) && function_exists( 'mb_convert_encoding' ) ) {
+						if ( '' !== $c && ! preg_match( '//u', $c ) && function_exists( 'mb_convert_encoding' ) ) { // Not valid UTF-8 (seems_utf8() is deprecated since WordPress 6.9).
 							$c = mb_convert_encoding( $c, 'UTF-8', 'Windows-1252' );
 						}
 						return $c;
