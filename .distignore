@@ -1,15 +1,45 @@
+# Files the WordPress.org deploy (10up action, rsync) leaves out. Keep in step with .gitattributes export-ignore.
+
+# Repository and release tooling.
 /.git
 /.github
-/node_modules
 /.wordpress-org
+/node_modules
 .idea
+.gitattributes
+.gitignore
 .distignore
 .eslintrc.js
-.gitignore
 Makefile
 package.json
 package-lock.json
+README.md
 readme.md
-vendor/wpfactory/wpf-settings-exporter
-vendor/wpfactory/wpf-documentor
 git-tag.sh
+
+# Composer build files.
+/composer.json
+/composer.lock
+/composer-build
+
+# Hidden files and development files inside bundled libraries.
+/vendor/**/.*
+/vendor/**/.github
+/vendor/**/.phive
+/vendor/**/.phpdoc
+/vendor/**/test
+/vendor/**/tests
+/vendor/**/docs
+/vendor/**/examples
+/vendor/**/*.dist
+/vendor/**/*.dist.*
+/vendor/**/phpunit.xml*
+/vendor/**/psalm.xml*
+/vendor/**/infection.json*
+/vendor/**/phpdoc*
+/vendor/**/results.sarif
+/vendor/**/*.map
+/vendor/**/composer.lock
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Helper/Handler.php
+/vendor/wpfactory/wpf-settings-exporter
+/vendor/wpfactory/wpf-documentor
