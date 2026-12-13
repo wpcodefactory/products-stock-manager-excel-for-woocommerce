@@ -17,8 +17,7 @@ README.md
 readme.md
 git-tag.sh
 
-# Composer build files.
-/composer.json
+# Composer build files (composer.json ships: Plugin Check wants it next to vendor/).
 /composer.lock
 /composer-build
 

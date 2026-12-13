@@ -11,8 +11,8 @@
 README.md export-ignore
 /git-tag.sh export-ignore
 
-# Composer: the plugin ships vendor/ as committed; the build files stay in the repository.
-/composer.json export-ignore
+# Composer: composer.json ships (Plugin Check wants it next to vendor/); the lock file and build script do not.
+
 /composer.lock export-ignore
 /composer-build export-ignore
 
