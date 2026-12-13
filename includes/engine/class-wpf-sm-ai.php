@@ -79,14 +79,14 @@ if ( ! class_exists( 'WPF_SM_AI' ) ) :
 		 * @param array  $fields  Hidden fields.
 		 * @param string $label   Button text.
 		 * @param int    $credits Estimated credits.
-		 * @param string $extra   Extra inputs (HTML, escaped by the caller).
+		 * @param string $extra   Extra inputs (HTML; printed through wp_kses()).
 		 */
 		protected static function button( $action, $fields, $label, $credits, $extra = '' ) {
 			$icon = '<svg class="wpf-sm-spark" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 12l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14z"/></svg>';
 			if ( ! self::ready() ) {
 				$url = self::lib() ? self::lib()->admin_url() : '';
 				if ( $url ) {
-					echo '<a class="wpf-sm-btn secondary wpf-sm-ai" href="' . esc_url( $url ) . '">' . $icon . esc_html( $label ) . '<span class="wpf-sm-sub-inline">' . esc_html__( 'Turn on AI', 'products-stock-manager-with-excel' ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo '<a class="wpf-sm-btn secondary wpf-sm-ai" href="' . esc_url( $url ) . '">' . wp_kses( $icon, self::allowed_html() ) . esc_html( $label ) . '<span class="wpf-sm-sub-inline">' . esc_html__( 'Turn on AI', 'products-stock-manager-with-excel' ) . '</span></a>';
 				}
 				return;
 			}
@@ -96,9 +96,38 @@ if ( ! class_exists( 'WPF_SM_AI' ) ) :
 			foreach ( $fields as $k => $v ) {
 				echo '<input type="hidden" name="' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '">';
 			}
-			echo $extra; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( $extra, self::allowed_html() );
 			/* translators: %s: number of credits */
-			echo '<button class="wpf-sm-btn secondary wpf-sm-ai" type="submit">' . $icon . esc_html( $label ) . '<span class="wpf-sm-sub-inline">' . esc_html( sprintf( _n( 'about %s credit', 'about %s credits', max( 1, $credits ), 'products-stock-manager-with-excel' ), number_format_i18n( max( 1, $credits ) ) ) ) . '</span></button></form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<button class="wpf-sm-btn secondary wpf-sm-ai" type="submit">' . wp_kses( $icon, self::allowed_html() ) . esc_html( $label ) . '<span class="wpf-sm-sub-inline">' . esc_html( sprintf( _n( 'about %s credit', 'about %s credits', max( 1, $credits ), 'products-stock-manager-with-excel' ), number_format_i18n( max( 1, $credits ) ) ) ) . '</span></button></form>';
+		}
+
+		/**
+		 * Tags allowed in the AI button's icon and extra fields.
+		 *
+		 * @return array
+		 */
+		protected static function allowed_html() {
+			return array(
+				'svg'   => array(
+					'class'       => true,
+					'width'       => true,
+					'height'      => true,
+					'viewbox'     => true,
+					'aria-hidden' => true,
+				),
+				'path'  => array(
+					'fill' => true,
+					'd'    => true,
+				),
+				'label' => array( 'class' => true ),
+				'input' => array(
+					'type'  => true,
+					'name'  => true,
+					'min'   => true,
+					'max'   => true,
+					'value' => true,
+				),
+			);
 		}
 
 		/* -------------------------------------------------------------------------------------------------- */
@@ -493,7 +522,7 @@ if ( ! class_exists( 'WPF_SM_AI' ) ) :
 		 */
 		protected static function candidates( $rows ) {
 			global $wpdb;
-			$all = $wpdb->get_results( "SELECT p.ID, p.post_title, p.post_parent, m.meta_value sku FROM {$wpdb->posts} p LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_sku' WHERE p.post_type IN ('product','product_variation') AND p.post_status IN ('publish','private','draft','pending')", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$all = $wpdb->get_results( "SELECT p.ID, p.post_title, p.post_parent, m.meta_value sku FROM {$wpdb->posts} p LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_sku' WHERE p.post_type IN ('product','product_variation') AND p.post_status IN ('publish','private','draft','pending')", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 			$out = array();
 			foreach ( $rows as $line => $r ) {
 				$code   = self::norm( $r['code'] ? $r['code'] : $r['gtin'] );
@@ -649,7 +678,7 @@ if ( ! class_exists( 'WPF_SM_AI' ) ) :
 			global $wpdb;
 			$t = $wpdb->prefix . 'wc_order_product_lookup';
 			$s = $wpdb->prefix . 'wc_order_stats';
-			if ( ! $ids || $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( ! $ids || $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 				return array();
 			}
 			$since = gmdate( 'Y-m-d H:i:s', time() - 84 * DAY_IN_SECONDS );

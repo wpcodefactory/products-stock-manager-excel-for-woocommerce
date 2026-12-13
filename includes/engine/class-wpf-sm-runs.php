@@ -67,7 +67,7 @@ if ( ! class_exists( 'WPF_SM_Runs' ) ) :
 			);
 			$now  = current_time( 'mysql' );
 			$gmt  = current_time( 'mysql', 1 );
-			$ok   = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			$ok   = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- no core function does this query; values are prepared or cast to int.
 				$wpdb->posts,
 				array(
 					'post_author'       => get_current_user_id(),
@@ -106,7 +106,7 @@ if ( ! class_exists( 'WPF_SM_Runs' ) ) :
 		 */
 		public static function get( $id ) {
 			global $wpdb;
-			$row = $wpdb->get_row( $wpdb->prepare( "SELECT ID, post_author, post_date, post_title, post_content FROM {$wpdb->posts} WHERE ID = %d AND post_type = %s", $id, self::TYPE ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$row = $wpdb->get_row( $wpdb->prepare( "SELECT ID, post_author, post_date, post_title, post_content FROM {$wpdb->posts} WHERE ID = %d AND post_type = %s", $id, self::TYPE ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 			if ( ! $row ) {
 				return null;
 			}
@@ -143,7 +143,7 @@ if ( ! class_exists( 'WPF_SM_Runs' ) ) :
 			}
 			$keep = array_diff_key( $run, array_flip( array( 'id', 'user', 'date', 'title' ) ) );
 			$new  = array_merge( $keep, $data );
-			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 				$wpdb->posts,
 				array(
 					'post_content'      => wp_json_encode( $new ),
@@ -169,16 +169,16 @@ if ( ! class_exists( 'WPF_SM_Runs' ) ) :
 			global $wpdb;
 			$key   = '_wpf_sm_' . $kind . '_' . (int) $n;
 			$value = wp_json_encode( $data );
-			$mid   = $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = %s LIMIT 1", $id, $key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$mid   = $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = %s LIMIT 1", $id, $key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 			if ( $mid ) {
-				$wpdb->update( $wpdb->postmeta, array( 'meta_value' => $value ), array( 'meta_id' => $mid ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				$wpdb->update( $wpdb->postmeta, array( 'meta_value' => $value ), array( 'meta_id' => $mid ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- no core function does this query; values are prepared or cast to int.
 			} else {
-				$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 					$wpdb->postmeta,
 					array(
 						'post_id'    => $id,
-						'meta_key'   => $key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-						'meta_value' => $value, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+						'meta_key'   => $key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- writes one meta row of the plugin's own run post; no meta query.
+						'meta_value' => $value, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- writes one meta row of the plugin's own run post; no meta query.
 					)
 				);
 			}
@@ -195,7 +195,7 @@ if ( ! class_exists( 'WPF_SM_Runs' ) ) :
 		 */
 		public static function chunk( $id, $kind, $n ) {
 			global $wpdb;
-			$v = $wpdb->get_var( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = %s LIMIT 1", $id, '_wpf_sm_' . $kind . '_' . (int) $n ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$v = $wpdb->get_var( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = %s LIMIT 1", $id, '_wpf_sm_' . $kind . '_' . (int) $n ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 			$d = $v ? json_decode( $v, true ) : array();
 			return is_array( $d ) ? $d : array();
 		}
@@ -209,7 +209,7 @@ if ( ! class_exists( 'WPF_SM_Runs' ) ) :
 		 */
 		public static function count_chunks( $id, $kind ) {
 			global $wpdb;
-			return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key LIKE %s", $id, $wpdb->esc_like( '_wpf_sm_' . $kind . '_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key LIKE %s", $id, $wpdb->esc_like( '_wpf_sm_' . $kind . '_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 		}
 
 		/**
@@ -220,7 +220,7 @@ if ( ! class_exists( 'WPF_SM_Runs' ) ) :
 		 */
 		public static function drop( $id, $kind ) {
 			global $wpdb;
-			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key LIKE %s", $id, $wpdb->esc_like( '_wpf_sm_' . $kind . '_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key LIKE %s", $id, $wpdb->esc_like( '_wpf_sm_' . $kind . '_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 			wp_cache_delete( $id, 'post_meta' );
 		}
 
@@ -253,7 +253,7 @@ if ( ! class_exists( 'WPF_SM_Runs' ) ) :
 		public static function finished( $page = 1, $per_page = 20, $states = array( 'done', 'failed' ) ) {
 			global $wpdb;
 			$in    = implode( ',', array_fill( 0, count( $states ), '%s' ) );
-			$args  = array_merge( array( self::TYPE ), array_map( function ( $s ) { return 'wpf-sm/' . $s; }, $states ) ); // phpcs:ignore Generic.Functions.OpeningFunctionBraceKernighanRitchie
+			$args  = array_merge( array( self::TYPE ), array_map( function ( $s ) { return 'wpf-sm/' . $s; }, $states ) ); // phpcs:ignore Generic.Functions.OpeningFunctionBraceKernighanRitchie -- one-line closure.
 			$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = %s AND post_mime_type IN ($in)", $args ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- IN list built from placeholders.
 			$ids   = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s AND post_mime_type IN ($in) ORDER BY ID DESC LIMIT %d OFFSET %d", array_merge( $args, array( $per_page, max( 0, $page - 1 ) * $per_page ) ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- IN list built from placeholders.
 			return array(
@@ -269,8 +269,8 @@ if ( ! class_exists( 'WPF_SM_Runs' ) ) :
 		 */
 		public static function delete( $id ) {
 			global $wpdb;
-			$wpdb->delete( $wpdb->postmeta, array( 'post_id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->delete( $wpdb->posts, array( 'ID' => $id, 'post_type' => self::TYPE ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->delete( $wpdb->postmeta, array( 'post_id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
+			$wpdb->delete( $wpdb->posts, array( 'ID' => $id, 'post_type' => self::TYPE ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 			clean_post_cache( $id );
 		}
 
@@ -280,7 +280,7 @@ if ( ! class_exists( 'WPF_SM_Runs' ) ) :
 		 */
 		public static function purge() {
 			global $wpdb;
-			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", self::TYPE ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", self::TYPE ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 			$now = time();
 			foreach ( $ids as $id ) {
 				$run = self::get( (int) $id );

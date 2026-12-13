@@ -422,7 +422,7 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 			$out    = array();
 			foreach ( array_chunk( $values, 400 ) as $part ) {
 				$in   = implode( ',', array_fill( 0, count( $part ), '%s' ) );
-				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT pm.post_id, pm.meta_value FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = %s AND pm.meta_value IN ($in) AND p.post_type IN ('product','product_variation') AND p.post_status NOT IN ('trash','auto-draft') ORDER BY pm.post_id", array_merge( array( $meta ), $part ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT pm.post_id, pm.meta_value FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = %s AND pm.meta_value IN ($in) AND p.post_type IN ('product','product_variation') AND p.post_status NOT IN ('trash','auto-draft') ORDER BY pm.post_id", array_merge( array( $meta ), $part ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- no core function does this query; values are prepared or cast to int.
 				foreach ( $rows as $r ) {
 					$k = strtolower( trim( $r->meta_value ) );
 					if ( ! isset( $out[ $k ] ) ) {

@@ -78,7 +78,7 @@ if ( ! class_exists( 'WPF_SM_Export' ) ) :
 				// Also find products whose SKU (or a variation's SKU) contains the text.
 				global $wpdb;
 				$like = '%' . $wpdb->esc_like( sanitize_text_field( $f['search'] ) ) . '%';
-				$more = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT IF(p.post_type='product_variation', p.post_parent, p.ID) FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_sku' WHERE m.meta_value LIKE %s AND p.post_type IN ('product','product_variation')", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$more = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT IF(p.post_type='product_variation', p.post_parent, p.ID) FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_sku' WHERE m.meta_value LIKE %s AND p.post_type IN ('product','product_variation')", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 				$ids  = array_values( array_unique( array_merge( $ids, array_map( 'intval', $more ) ) ) );
 			}
 			return array_map( 'intval', $ids );
@@ -93,15 +93,15 @@ if ( ! class_exists( 'WPF_SM_Export' ) ) :
 		 */
 		public static function begin( $filters, $cols ) {
 			$all  = self::columns();
-			$cols = array_values( array_filter( (array) $cols, function ( $k ) use ( $all ) { return isset( $all[ $k ] ); } ) ); // phpcs:ignore
+			$cols = array_values( array_filter( (array) $cols, function ( $k ) use ( $all ) { return isset( $all[ $k ] ); } ) ); // phpcs:ignore Generic.Formatting.DisallowMultipleStatements.SameLine, Squiz.Functions.MultiLineFunctionDeclaration.ContentAfterBrace -- one-line closure.
 			if ( ! $cols ) {
-				$cols = array_keys( array_filter( $all, function ( $c ) { return ! empty( $c[2] ); } ) ); // phpcs:ignore
+				$cols = array_keys( array_filter( $all, function ( $c ) { return ! empty( $c[2] ); } ) ); // phpcs:ignore Generic.Formatting.DisallowMultipleStatements.SameLine, Squiz.Functions.MultiLineFunctionDeclaration.ContentAfterBrace -- one-line closure.
 			}
 			$token = strtolower( wp_generate_password( 32, false, false ) );
 			$ok    = WPF_SM_Xlsx::begin(
 				$token,
-				array_map( function ( $k ) use ( $all ) { return $all[ $k ][0]; }, $cols ), // phpcs:ignore
-				array_map( function ( $k ) use ( $all ) { return $all[ $k ][1]; }, $cols ) // phpcs:ignore
+				array_map( function ( $k ) use ( $all ) { return $all[ $k ][0]; }, $cols ), // phpcs:ignore Generic.Formatting.DisallowMultipleStatements.SameLine, Squiz.Functions.MultiLineFunctionDeclaration.ContentAfterBrace -- one-line closure.
+				array_map( function ( $k ) use ( $all ) { return $all[ $k ][1]; }, $cols ) // phpcs:ignore Generic.Formatting.DisallowMultipleStatements.SameLine, Squiz.Functions.MultiLineFunctionDeclaration.ContentAfterBrace -- one-line closure.
 			);
 			if ( is_wp_error( $ok ) ) {
 				return $ok;
@@ -299,7 +299,7 @@ if ( ! class_exists( 'WPF_SM_Export' ) ) :
 			global $wpdb;
 			$t = $wpdb->prefix . 'wc_order_product_lookup';
 			$s = $wpdb->prefix . 'wc_order_stats';
-			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 				return null;
 			}
 			$since = gmdate( 'Y-m-d H:i:s', time() - (int) $days * DAY_IN_SECONDS );
@@ -322,7 +322,7 @@ if ( ! class_exists( 'WPF_SM_Export' ) ) :
 		 */
 		public static function low_stock( $show = 'low', $days = 30, $cover = 30 ) {
 			global $wpdb;
-			$ids   = $wpdb->get_col( "SELECT p.ID FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_manage_stock' AND m.meta_value = 'yes' WHERE p.post_type IN ('product','product_variation') AND p.post_status IN ('publish','private') ORDER BY p.ID" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$ids   = $wpdb->get_col( "SELECT p.ID FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_manage_stock' AND m.meta_value = 'yes' WHERE p.post_type IN ('product','product_variation') AND p.post_status IN ('publish','private') ORDER BY p.ID" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no core function does this query; values are prepared or cast to int.
 			$sales = self::sales( $days );
 			$rows  = array();
 			foreach ( $ids as $id ) {
