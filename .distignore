@@ -43,3 +43,4 @@ git-tag.sh
 /vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Helper/Handler.php
 /vendor/wpfactory/wpf-settings-exporter
 /vendor/wpfactory/wpf-documentor
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Renderer

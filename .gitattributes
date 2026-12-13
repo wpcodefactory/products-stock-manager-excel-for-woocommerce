@@ -37,3 +37,6 @@ README.md export-ignore
 
 # PhpSpreadsheet test helper (calls date_default_timezone_set); prefix.php also deletes it.
 /vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Helper/Handler.php export-ignore
+
+# Chart renderers are not used (and one file name has spaces).
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Renderer export-ignore
