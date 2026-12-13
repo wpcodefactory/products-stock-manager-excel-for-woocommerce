@@ -7,7 +7,47 @@ namespace Composer\Autoload;
 class ComposerStaticInitWPFactoryWCSM
 {
     public static $files = array (
+        'c9e94061304adc4c944e07a363eaeb28' => __DIR__ . '/..' . '/wpfactory/wpfactory-ai/wpfactory-ai.php',
         'c8d460c769879e4903cad859e3e806fc' => __DIR__ . '/..' . '/wpfactory/wpfactory-cross-selling/src/php/my-plugins/loader.php',
+    );
+
+    public static $prefixLengthsPsr4 = array (
+        'W' => 
+        array (
+            'WPFactory\\WCSM\\Vendor\\ZipStream\\' => 32,
+            'WPFactory\\WCSM\\Vendor\\Psr\\SimpleCache\\' => 38,
+            'WPFactory\\WCSM\\Vendor\\PhpOffice\\PhpSpreadsheet\\' => 47,
+            'WPFactory\\WCSM\\Vendor\\Matrix\\' => 29,
+            'WPFactory\\WCSM\\Vendor\\Composer\\Pcre\\' => 36,
+            'WPFactory\\WCSM\\Vendor\\Complex\\' => 30,
+        ),
+    );
+
+    public static $prefixDirsPsr4 = array (
+        'WPFactory\\WCSM\\Vendor\\ZipStream\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/maennchen/zipstream-php/src',
+        ),
+        'WPFactory\\WCSM\\Vendor\\Psr\\SimpleCache\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/psr/simple-cache/src',
+        ),
+        'WPFactory\\WCSM\\Vendor\\PhpOffice\\PhpSpreadsheet\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/phpoffice/phpspreadsheet/src/PhpSpreadsheet',
+        ),
+        'WPFactory\\WCSM\\Vendor\\Matrix\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/markbaker/matrix/classes/src',
+        ),
+        'WPFactory\\WCSM\\Vendor\\Composer\\Pcre\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/composer/pcre/src',
+        ),
+        'WPFactory\\WCSM\\Vendor\\Complex\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/markbaker/complex/classes/src',
+        ),
     );
 
     public static $classMap = array (
@@ -36,6 +76,8 @@ class ComposerStaticInitWPFactoryWCSM
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
+            $loader->prefixLengthsPsr4 = ComposerStaticInitWPFactoryWCSM::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitWPFactoryWCSM::$prefixDirsPsr4;
             $loader->classMap = ComposerStaticInitWPFactoryWCSM::$classMap;
 
         }, null, ClassLoader::class);

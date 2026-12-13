@@ -7,14 +7,39 @@
     {
       "type": "vcs",
       "url": "https://github.com/wpcodefactory/wpfactory-admin-menu"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/wpcodefactory/wpfactory-ai"
     }
   ],
   "require": {
-    "wpfactory/wpfactory-cross-selling": "*",
-    "wpfactory/wpfactory-admin-menu": "*"
+    "php": ">=8.1",
+    "phpoffice/phpspreadsheet": "^3.10",
+    "wpfactory/wpfactory-admin-menu": "*",
+    "wpfactory/wpfactory-ai": "^1.8",
+    "wpfactory/wpfactory-cross-selling": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "WPFactory\\WCSM\\Vendor\\PhpOffice\\PhpSpreadsheet\\": "vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet",
+      "WPFactory\\WCSM\\Vendor\\Composer\\Pcre\\": "vendor/composer/pcre/src",
+      "WPFactory\\WCSM\\Vendor\\Psr\\SimpleCache\\": "vendor/psr/simple-cache/src",
+      "WPFactory\\WCSM\\Vendor\\ZipStream\\": "vendor/maennchen/zipstream-php/src",
+      "WPFactory\\WCSM\\Vendor\\Matrix\\": "vendor/markbaker/matrix/classes/src",
+      "WPFactory\\WCSM\\Vendor\\Complex\\": "vendor/markbaker/complex/classes/src"
+    }
+  },
+  "scripts": {
+    "post-autoload-dump": "@php composer-build/prefix.php"
   },
   "config": {
     "preferred-install": "dist",
-    "autoloader-suffix": "WPFactoryWCSM"
+    "autoloader-suffix": "WPFactoryWCSM",
+    "platform-check": false,
+    "platform": {
+      "php": "8.1.0"
+    },
+    "sort-packages": true
   }
 }

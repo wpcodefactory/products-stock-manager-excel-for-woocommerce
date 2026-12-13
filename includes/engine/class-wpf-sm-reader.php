@@ -4,7 +4,7 @@
  *
  * .xlsx is streamed (ZipArchive + XMLReader), so 10,000 rows fit in a small memory limit. .csv uses fgetcsv with the
  * separator guessed from the first line. .xls (and .xlsx when the server lacks ZipArchive or XMLReader) goes through
- * the bundled PhpSpreadsheet.
+ * PhpSpreadsheet (bundled in vendor/ with a prefixed namespace).
  *
  * @package products-stock-manager-with-excel
  */
@@ -253,18 +253,11 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 		 * @return array|WP_Error
 		 */
 		protected static function read_spreadsheet( $path ) {
-			if ( ! class_exists( '\PhpOffice\PhpSpreadsheet\IOFactory' ) ) {
-				$autoload = dirname( __DIR__, 2 ) . '/Classes/autoload.php';
-				if ( file_exists( $autoload ) ) {
-					require_once $autoload;
-				}
-			}
-			if ( ! class_exists( '\PhpOffice\PhpSpreadsheet\IOFactory' ) ) {
-				return new WP_Error( 'wpf_sm_lib', __( 'This server cannot read this kind of file. Save it as .csv and try again.', 'products-stock-manager-with-excel' ) );
-			}
+			// PhpSpreadsheet ships in vendor/ under the plugin's own namespace prefix (composer-build/prefix.php).
+			require_once dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 			try {
-				$type   = \PhpOffice\PhpSpreadsheet\IOFactory::identify( $path, array( 'Xls', 'Xlsx' ) );
-				$reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader( $type );
+				$type   = \WPFactory\WCSM\Vendor\PhpOffice\PhpSpreadsheet\IOFactory::identify( $path, array( 'Xls', 'Xlsx' ) );
+				$reader = \WPFactory\WCSM\Vendor\PhpOffice\PhpSpreadsheet\IOFactory::createReader( $type );
 				$reader->setReadDataOnly( true );
 				$book = $reader->load( $path );
 				$rows = array();
