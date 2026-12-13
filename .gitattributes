@@ -40,3 +40,11 @@ README.md export-ignore
 
 # Chart renderers are not used (and one file name has spaces).
 /vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Renderer export-ignore
+
+# Tooling and demo code in bundled libraries that the plugin never loads.
+/vendor/**/PHPStan export-ignore
+/vendor/**/buildPhar.php export-ignore
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Helper/Sample.php export-ignore
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Helper/TextGrid.php export-ignore
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Pdf export-ignore
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Pdf.php export-ignore
