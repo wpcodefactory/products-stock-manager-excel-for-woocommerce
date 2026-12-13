@@ -59,10 +59,6 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			add_action( 'wp_ajax_wpf_sm_step', array( $this, 'ajax_step' ) );
 			add_action( 'wp_ajax_wpf_sm_export_start', array( $this, 'ajax_export_start' ) );
 			add_action( 'wp_ajax_wpf_sm_export_step', array( $this, 'ajax_export_step' ) );
-			// Old action names (3.0.4 / 4.0.3 screens) stay answered, for logged-in staff only.
-			add_action( 'wp_ajax_update_products', array( $this, 'ajax_legacy_upload' ) );
-			add_action( 'wp_ajax_smw_exportProducts', array( $this, 'ajax_legacy_export' ) );
-			add_action( 'wp_ajax_smwpro_exportProducts', array( $this, 'ajax_legacy_export' ) );
 		}
 
 		/**
@@ -1576,31 +1572,6 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			$this->send_file( $path, 'low-stock-' . gmdate( 'Y-m-d' ) );
 			wp_delete_file( WPF_SM_Xlsx::path( $token, 'json' ) );
 			exit;
-		}
-
-		/**
-		 * Old upload action: answers with where to go next.
-		 */
-		public function ajax_legacy_upload() {
-			check_ajax_referer( 'update_products' );
-			if ( ! current_user_can( self::cap() ) ) {
-				wp_send_json_error( array( 'message' => __( 'You cannot do this.', 'products-stock-manager-with-excel' ) ), 403 );
-			}
-			$id = $this->start_from_upload();
-			if ( is_wp_error( $id ) ) {
-				wp_send_json_error( array( 'message' => $id->get_error_message() ) );
-			}
-			wp_send_json_success( array( 'url' => $this->url( array( 'tab' => 'import', 'run' => $id ) ) ) );
-		}
-
-		/**
-		 * Old export action: the export moved to the Export screen.
-		 */
-		public function ajax_legacy_export() {
-			if ( ! current_user_can( self::cap() ) ) {
-				wp_send_json_error( array(), 403 );
-			}
-			wp_send_json_error( array( 'url' => $this->url( array( 'tab' => 'export' ) ) ) );
 		}
 	}
 
