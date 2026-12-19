@@ -38,10 +38,10 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 				return new WP_Error( 'wpf_sm_dir', __( 'The uploads folder is not writable.', 'products-stock-manager-with-excel' ) );
 			}
 			if ( ! file_exists( $dir . '/index.php' ) ) {
-				file_put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+				file_put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- small file in the plugin's own uploads folder; WP_Filesystem may need credentials on some hosts.
 			}
 			if ( ! file_exists( $dir . '/.htaccess' ) ) {
-				file_put_contents( $dir . '/.htaccess', "Require all denied\nDeny from all\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+				file_put_contents( $dir . '/.htaccess', "Require all denied\nDeny from all\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- small file in the plugin's own uploads folder; WP_Filesystem may need credentials on some hosts.
 			}
 			return $dir;
 		}
@@ -89,7 +89,7 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 			if ( is_wp_error( $rows ) ) {
 				return $rows;
 			}
-			file_put_contents( $rows, '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			file_put_contents( $rows, '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- small file in the plugin's own uploads folder; WP_Filesystem may need credentials on some hosts.
 			$state = array(
 				'header' => array_values( $header ),
 				'types'  => array_values( $types ),
@@ -101,7 +101,7 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 				),
 				'count'  => 0,
 			);
-			file_put_contents( self::path( $token, 'json' ), wp_json_encode( $state ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			file_put_contents( self::path( $token, 'json' ), wp_json_encode( $state ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- small file in the plugin's own uploads folder; WP_Filesystem may need credentials on some hosts.
 			return true;
 		}
 
@@ -112,7 +112,7 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 		 * @param array  $rows  Rows.
 		 */
 		public static function add( $token, $rows ) {
-			$state = json_decode( (string) file_get_contents( self::path( $token, 'json' ) ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$state = json_decode( (string) file_get_contents( self::path( $token, 'json' ) ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local temporary file in the plugin's own folder.
 			if ( ! $state ) {
 				return;
 			}
@@ -127,8 +127,8 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 				}
 				++$state['count'];
 			}
-			file_put_contents( self::path( $token, 'rows' ), $xml, FILE_APPEND ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-			file_put_contents( self::path( $token, 'json' ), wp_json_encode( $state ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			file_put_contents( self::path( $token, 'rows' ), $xml, FILE_APPEND ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- small file in the plugin's own uploads folder; WP_Filesystem may need credentials on some hosts.
+			file_put_contents( self::path( $token, 'json' ), wp_json_encode( $state ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- small file in the plugin's own uploads folder; WP_Filesystem may need credentials on some hosts.
 		}
 
 		/**
@@ -138,7 +138,7 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 		 * @return int
 		 */
 		public static function count( $token ) {
-			$state = json_decode( (string) @file_get_contents( self::path( $token, 'json' ) ), true ); // phpcs:ignore
+			$state = json_decode( (string) @file_get_contents( self::path( $token, 'json' ) ), true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the state file may already be gone; a missing file reads as no state.
 			return $state ? (int) $state['count'] : 0;
 		}
 
@@ -189,7 +189,7 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 		 * @return string|WP_Error
 		 */
 		public static function finish( $token ) {
-			$state = json_decode( (string) file_get_contents( self::path( $token, 'json' ) ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$state = json_decode( (string) file_get_contents( self::path( $token, 'json' ) ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local temporary file in the plugin's own folder.
 			if ( ! $state ) {
 				return new WP_Error( 'wpf_sm_export', __( 'The export expired. Start it again.', 'products-stock-manager-with-excel' ) );
 			}
@@ -203,15 +203,15 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 			$cols  .= '</cols>';
 			$last   = WPF_SM_Fields::letter( max( 0, count( $state['header'] ) - 1 ) );
 			$sheet  = self::path( $token, 'tmp' );
-			$fh     = fopen( $sheet, 'wb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-			fwrite( $fh, '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n" . '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
-			fwrite( $fh, '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
-			fwrite( $fh, $cols . '<sheetData>' . self::row_xml( 1, $state['header'], array(), self::STYLE_HEADER ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
-			$in = fopen( self::path( $token, 'rows' ), 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+			$fh     = fopen( $sheet, 'wb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
+			fwrite( $fh, '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n" . '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
+			fwrite( $fh, '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
+			fwrite( $fh, $cols . '<sheetData>' . self::row_xml( 1, $state['header'], array(), self::STYLE_HEADER ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
+			$in = fopen( self::path( $token, 'rows' ), 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			stream_copy_to_stream( $in, $fh );
-			fclose( $in ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-			fwrite( $fh, '</sheetData><autoFilter ref="A1:' . $last . ( $state['count'] + 1 ) . '"/></worksheet>' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
-			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+			fclose( $in ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
+			fwrite( $fh, '</sheetData><autoFilter ref="A1:' . $last . ( $state['count'] + 1 ) . '"/></worksheet>' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
+			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			$out = self::path( $token, 'xlsx' );
 			$zip = new ZipArchive();
 			if ( true !== $zip->open( $out, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
@@ -238,10 +238,10 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 		 */
 		protected static function finish_csv( $token, $state ) {
 			$out = self::path( $token, 'csv' );
-			$fh  = fopen( $out, 'wb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-			fwrite( $fh, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+			$fh  = fopen( $out, 'wb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
+			fwrite( $fh, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			fputcsv( $fh, $state['header'], ',', '"', '\\' );
-			$xml = (string) file_get_contents( self::path( $token, 'rows' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$xml = (string) file_get_contents( self::path( $token, 'rows' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local temporary file in the plugin's own folder.
 			preg_match_all( '#<row\b[^>]*>(.*?)</row>#s', $xml, $rows );
 			foreach ( $rows[1] as $row ) {
 				$cells = array();
@@ -250,12 +250,12 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 					$cells[ WPF_SM_Fields::index( $c[1] ) ] = html_entity_decode( isset( $c[3] ) && '' !== $c[3] ? $c[3] : ( isset( $c[2] ) ? $c[2] : '' ), ENT_QUOTES | ENT_XML1, 'UTF-8' );
 				}
 				$line = array();
-				for ( $i = 0; $i < count( $state['header'] ); $i++ ) { // phpcs:ignore Generic.CodeAnalysis.ForLoopWithTestFunctionCall.NotAllowed
+				for ( $i = 0; $i < count( $state['header'] ); $i++ ) { // phpcs:ignore Generic.CodeAnalysis.ForLoopWithTestFunctionCall.NotAllowed -- the header has a handful of cells.
 					$line[] = isset( $cells[ $i ] ) ? $cells[ $i ] : '';
 				}
 				fputcsv( $fh, $line, ',', '"', '\\' );
 			}
-			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			wp_delete_file( self::path( $token, 'rows' ) );
 			return $out;
 		}

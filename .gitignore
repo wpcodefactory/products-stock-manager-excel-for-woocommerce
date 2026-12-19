@@ -3,3 +3,18 @@ idea
 node_modules/
 package-lock.json
 npm-debug.log*
+# Development files that Composer installs inside bundled libraries: not committed, not shipped.
+/vendor/bin/
+/vendor/**/.*
+!/vendor/**/.htaccess
+/vendor/**/test/
+/vendor/**/tests/
+/vendor/**/docs/
+/vendor/**/examples/
+/vendor/**/*.dist
+/vendor/**/*.dist.*
+/vendor/**/phpunit.xml*
+/vendor/**/psalm.xml*
+/vendor/**/infection.json*
+/vendor/**/phpdoc*
+/vendor/**/results.sarif

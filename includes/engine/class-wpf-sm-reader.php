@@ -4,7 +4,7 @@
  *
  * .xlsx is streamed (ZipArchive + XMLReader), so 10,000 rows fit in a small memory limit. .csv uses fgetcsv with the
  * separator guessed from the first line. .xls (and .xlsx when the server lacks ZipArchive or XMLReader) goes through
- * the bundled PhpSpreadsheet.
+ * PhpSpreadsheet (bundled in vendor/ with a prefixed namespace).
  *
  * @package products-stock-manager-with-excel
  */
@@ -34,12 +34,12 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 		 * @return string
 		 */
 		public static function sniff( $path ) {
-			$fh = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+			$fh = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			if ( ! $fh ) {
 				return 'empty';
 			}
-			$head = (string) fread( $fh, 512 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
-			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+			$head = (string) fread( $fh, 512 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
+			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			if ( '' === trim( $head ) ) {
 				return 'empty';
 			}
@@ -122,7 +122,7 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 			if ( $sst ) {
 				$x = new XMLReader();
 				$x->XML( $sst, null, LIBXML_NONET | LIBXML_COMPACT | LIBXML_PARSEHUGE );
-				while ( @$x->read() ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				while ( @$x->read() ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- XMLReader warns on damaged files; the result is checked.
 					while ( XMLReader::ELEMENT === $x->nodeType && 'si' === $x->localName ) {
 						$node      = $x->expand();
 						$strings[] = $node ? self::node_text( $node ) : '';
@@ -139,7 +139,7 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 			$x    = new XMLReader();
 			$x->XML( $xml, null, LIBXML_NONET | LIBXML_COMPACT | LIBXML_PARSEHUGE );
 			unset( $xml );
-			while ( @$x->read() ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			while ( @$x->read() ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- XMLReader warns on damaged files; the result is checked.
 				while ( XMLReader::ELEMENT === $x->nodeType && 'row' === $x->localName ) {
 					$r    = $x->getAttribute( 'r' );
 					$line = $r ? (int) $r : $line + 1;
@@ -253,18 +253,11 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 		 * @return array|WP_Error
 		 */
 		protected static function read_spreadsheet( $path ) {
-			if ( ! class_exists( '\PhpOffice\PhpSpreadsheet\IOFactory' ) ) {
-				$autoload = dirname( __DIR__, 2 ) . '/Classes/autoload.php';
-				if ( file_exists( $autoload ) ) {
-					require_once $autoload;
-				}
-			}
-			if ( ! class_exists( '\PhpOffice\PhpSpreadsheet\IOFactory' ) ) {
-				return new WP_Error( 'wpf_sm_lib', __( 'This server cannot read this kind of file. Save it as .csv and try again.', 'products-stock-manager-with-excel' ) );
-			}
+			// PhpSpreadsheet ships in vendor/ under the plugin's own namespace prefix (composer-build/prefix.php).
+			require_once dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 			try {
-				$type   = \PhpOffice\PhpSpreadsheet\IOFactory::identify( $path, array( 'Xls', 'Xlsx' ) );
-				$reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader( $type );
+				$type   = \WPFactory\WCSM\Vendor\PhpOffice\PhpSpreadsheet\IOFactory::identify( $path, array( 'Xls', 'Xlsx' ) );
+				$reader = \WPFactory\WCSM\Vendor\PhpOffice\PhpSpreadsheet\IOFactory::createReader( $type );
 				$reader->setReadDataOnly( true );
 				$book = $reader->load( $path );
 				$rows = array();
@@ -290,14 +283,14 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 		 * @return array|WP_Error
 		 */
 		protected static function read_csv( $path ) {
-			$fh = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+			$fh = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			if ( ! $fh ) {
 				return new WP_Error( 'wpf_sm_read', __( 'The file could not be opened.', 'products-stock-manager-with-excel' ) );
 			}
 			$first = (string) fgets( $fh );
 			$bom   = 0 === strpos( $first, "\xEF\xBB\xBF" );
 			if ( 0 === strpos( $first, "\xFF\xFE" ) || 0 === strpos( $first, "\xFE\xFF" ) ) {
-				fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+				fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 				return new WP_Error( 'wpf_sm_read', __( 'This .csv file is saved as UTF-16. Save it as "CSV UTF-8" and try again.', 'products-stock-manager-with-excel' ) );
 			}
 			$sep   = ',';
@@ -311,11 +304,11 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 			}
 			rewind( $fh );
 			if ( $bom ) {
-				fread( $fh, 3 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+				fread( $fh, 3 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			}
 			$rows = array();
 			$line = 0;
-			while ( false !== ( $r = fgetcsv( $fh, 0, $sep, '"', '\\' ) ) ) { // phpcs:ignore WordPress.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+			while ( false !== ( $r = fgetcsv( $fh, 0, $sep, '"', '\\' ) ) ) { // phpcs:ignore WordPress.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition -- standard fgetcsv() loop.
 				++$line;
 				if ( null === $r || array( null ) === $r ) {
 					continue;
@@ -323,7 +316,7 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 				$rows[ $line ] = array_map(
 					function ( $c ) {
 						$c = (string) $c;
-						if ( '' !== $c && ! seems_utf8( $c ) && function_exists( 'mb_convert_encoding' ) ) {
+						if ( '' !== $c && ! preg_match( '//u', $c ) && function_exists( 'mb_convert_encoding' ) ) { // Not valid UTF-8 (seems_utf8() is deprecated since WordPress 6.9).
 							$c = mb_convert_encoding( $c, 'UTF-8', 'Windows-1252' );
 						}
 						return $c;
@@ -334,7 +327,7 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 					break;
 				}
 			}
-			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			return self::trim_rows( $rows );
 		}
 

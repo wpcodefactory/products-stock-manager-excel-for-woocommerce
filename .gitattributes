@@ -1,12 +1,50 @@
-.wordpress-org/ export-ignore
+# Files that are not part of the plugin zip (git archive). Keep in step with .distignore, which the
+# WordPress.org deploy uses instead of this file.
+
+# Repository and release tooling.
+.gitattributes export-ignore
 .gitignore export-ignore
+.distignore export-ignore
 .github export-ignore
+.wordpress-org export-ignore
+.idea export-ignore
 README.md export-ignore
-composer.lock export-ignore
-# GIT - Release version
 /git-tag.sh export-ignore
-# Composer
-composer.json
-composer.lock export ignore
-includes/pro/composer.lock export-ignore
-includes/pro/composer.json
+
+# Composer: composer.json ships (Plugin Check wants it next to vendor/); the lock file and build script do not.
+
+/composer.lock export-ignore
+/composer-build export-ignore
+
+# Hidden files and development files inside bundled libraries (Plugin Check: hidden and application files).
+/vendor/**/.* export-ignore
+/vendor/**/.github export-ignore
+/vendor/**/.phive export-ignore
+/vendor/**/.phpdoc export-ignore
+/vendor/**/test export-ignore
+/vendor/**/tests export-ignore
+/vendor/**/docs export-ignore
+/vendor/**/examples export-ignore
+/vendor/**/*.dist export-ignore
+/vendor/**/*.dist.* export-ignore
+/vendor/**/phpunit.xml* export-ignore
+/vendor/**/psalm.xml* export-ignore
+/vendor/**/infection.json* export-ignore
+/vendor/**/phpdoc* export-ignore
+/vendor/**/results.sarif export-ignore
+/vendor/**/*.map export-ignore
+/vendor/**/composer.lock export-ignore
+
+# PhpSpreadsheet test helper (calls date_default_timezone_set); prefix.php also deletes it.
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Helper/Handler.php export-ignore
+
+# Chart renderers are not used (and one file name has spaces).
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Renderer export-ignore
+
+# Tooling and demo code in bundled libraries that the plugin never loads.
+/vendor/**/PHPStan export-ignore
+/vendor/**/buildPhar.php export-ignore
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Helper/Sample.php export-ignore
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Helper/TextGrid.php export-ignore
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Pdf export-ignore
+/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Pdf.php export-ignore

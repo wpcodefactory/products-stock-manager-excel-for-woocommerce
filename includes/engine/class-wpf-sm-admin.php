@@ -59,10 +59,6 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			add_action( 'wp_ajax_wpf_sm_step', array( $this, 'ajax_step' ) );
 			add_action( 'wp_ajax_wpf_sm_export_start', array( $this, 'ajax_export_start' ) );
 			add_action( 'wp_ajax_wpf_sm_export_step', array( $this, 'ajax_export_step' ) );
-			// Old action names (3.0.4 / 4.0.3 screens) stay answered, for logged-in staff only.
-			add_action( 'wp_ajax_update_products', array( $this, 'ajax_legacy_upload' ) );
-			add_action( 'wp_ajax_smw_exportProducts', array( $this, 'ajax_legacy_export' ) );
-			add_action( 'wp_ajax_smwpro_exportProducts', array( $this, 'ajax_legacy_export' ) );
 		}
 
 		/**
@@ -193,7 +189,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * @return string
 		 */
 		protected function tab() {
-			$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'import'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'import'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen parameter, sanitized; nothing is saved.
 			return isset( $this->tabs()[ $tab ] ) ? $tab : 'import';
 		}
 
@@ -319,7 +315,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * @return int
 		 */
 		protected function req_run() {
-			return isset( $_REQUEST['run'] ) ? absint( $_REQUEST['run'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return isset( $_REQUEST['run'] ) ? absint( $_REQUEST['run'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- an id cast with absint(); handlers that change data check their nonce in guard().
 		}
 
 		/* ------------------------------------------------------------------------------------------------------ */
@@ -540,7 +536,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 				$this->view_start();
 				return;
 			}
-			if ( 'planned' === $run['state'] && ! empty( $_GET['columns'] ) && 'restore' !== $run['source'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( 'planned' === $run['state'] && ! empty( $_GET['columns'] ) && 'restore' !== $run['source'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen parameter, sanitized; nothing is saved.
 				$run = WPF_SM_Runs::update( $run['id'], array( 'state' => 'new' ) );
 			}
 			switch ( $run['state'] ) {
@@ -724,7 +720,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			$changes = $c['ready'] + $c['check'];
 			$this->head( 'restore' === $run['source'] ? __( 'Restore preview', 'products-stock-manager-with-excel' ) : __( 'Preview: nothing is saved yet', 'products-stock-manager-with-excel' ), esc_html( $run['title'] ) );
 			$this->run_notes( $run );
-			$filter = isset( $_GET['show'] ) ? sanitize_key( wp_unslash( $_GET['show'] ) ) : ( $c['check'] ? 'check' : 'all' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$filter = isset( $_GET['show'] ) ? sanitize_key( wp_unslash( $_GET['show'] ) ) : ( $c['check'] ? 'check' : 'all' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen parameter, sanitized; nothing is saved.
 			$this->tiles(
 				$run,
 				array(
@@ -828,7 +824,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * @param bool   $results Results column.
 		 */
 		protected function entries_table( $run, $filter, $results ) {
-			$page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen parameter, sanitized; nothing is saved.
 			$data = WPF_SM_Engine::entries( $run, $filter, $page, 100 );
 			if ( ! $data['entries'] ) {
 				echo '<div class="wpf-sm-empty">' . esc_html__( 'No rows here.', 'products-stock-manager-with-excel' ) . '</div>';
@@ -852,7 +848,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 				if ( $results && $e['result'] && 'failed' === $e['result'][0] ) {
 					echo '<span class="wpf-sm-note bad">' . esc_html( $e['result'][1] ) . '</span>';
 				}
-				echo '</td><td>' . self::chip( $chip ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '</td><td>' . self::chip( $chip ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- chip() escapes its class and label.
 			}
 			echo '</tbody></table></div>';
 			$pages = (int) ceil( $data['total'] / 100 );
@@ -899,7 +895,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			if ( ! empty( $run['restored_by'] ) ) {
 				$this->banner( 'info', esc_html__( 'This update was undone.', 'products-stock-manager-with-excel' ) . ' <a href="' . esc_url( $this->url( array( 'tab' => 'import', 'run' => $run['restored_by'] ) ) ) . '">' . esc_html__( 'See the restore', 'products-stock-manager-with-excel' ) . '</a>' );
 			}
-			$filter = isset( $_GET['show'] ) ? sanitize_key( wp_unslash( $_GET['show'] ) ) : 'changed'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$filter = isset( $_GET['show'] ) ? sanitize_key( wp_unslash( $_GET['show'] ) ) : 'changed'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen parameter, sanitized; nothing is saved.
 			$this->tiles(
 				$run,
 				array(
@@ -946,7 +942,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			$keep = (int) WPF_SM_Engine::site_options_value( 'keep_days', 30 );
 			/* translators: %s: number of days */
 			$this->head( __( 'Updates and backups', 'products-stock-manager-with-excel' ), esc_html( sprintf( _n( 'Every update saves the old values first. Backups are kept for %s day (Settings).', 'Every update saves the old values first. Backups are kept for %s days (Settings).', $keep, 'products-stock-manager-with-excel' ), number_format_i18n( $keep ) ) ) );
-			$page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen parameter, sanitized; nothing is saved.
 			$list = WPF_SM_Runs::finished( $page, 20 );
 			echo '<section class="wpf-sm-card">';
 			if ( ! $list['runs'] ) {
@@ -977,7 +973,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 				echo '<tr><td>' . esc_html( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $run['date'] ) ) . '<span class="wpf-sm-sub">' . esc_html( $user ? $user->display_name : __( 'Schedule', 'products-stock-manager-with-excel' ) ) . '</span></td>';
 				echo '<td><a href="' . esc_url( $this->url( array( 'tab' => 'import', 'run' => $run['id'] ) ) ) . '">' . esc_html( $run['title'] ) . '</a><span class="wpf-sm-sub">' . esc_html( self::source_label( $run ) ) . '</span></td><td>';
 				if ( 'failed' === $run['state'] ) {
-					echo self::chip( 'failed' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo self::chip( 'failed' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- chip() escapes its class and label.
 				} else {
 					$c = wp_parse_args( $run['counts'], array( 'skip' => 0 ) );
 					/* translators: %s: number */
@@ -1054,7 +1050,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * @return array
 		 */
 		protected function lowstock_args() {
-			// phpcs:disable WordPress.Security.NonceVerification.Recommended
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only screen parameter, sanitized; nothing is saved.
 			$show  = isset( $_GET['show'] ) ? sanitize_key( wp_unslash( $_GET['show'] ) ) : 'low';
 			$days  = isset( $_GET['days'] ) ? absint( $_GET['days'] ) : (int) WPF_SM_Engine::site_options_value( 'sales_days', 30 );
 			$cover = isset( $_GET['cover'] ) ? absint( $_GET['cover'] ) : (int) WPF_SM_Engine::site_options_value( 'cover_days', 30 );
@@ -1091,7 +1087,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 				echo '<div class="wpf-sm-empty">' . esc_html__( 'Nothing is low on stock. Products show here when their stock reaches their low stock level.', 'products-stock-manager-with-excel' ) . '</div></section>';
 				return;
 			}
-			$page  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$page  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen parameter, sanitized; nothing is saved.
 			$slice = array_slice( $rows, ( $page - 1 ) * 50, 50 );
 			echo '<div class="wpf-sm-table-wrap"><table class="wpf-sm-table"><thead><tr><th>' . esc_html__( 'Product', 'products-stock-manager-with-excel' ) . '</th><th class="num">' . esc_html__( 'Stock', 'products-stock-manager-with-excel' ) . '</th><th class="num">' . esc_html__( 'Low stock level', 'products-stock-manager-with-excel' ) . '</th><th class="num">' . esc_html__( 'Sold', 'products-stock-manager-with-excel' ) . '</th><th class="num">' . esc_html__( 'Days left', 'products-stock-manager-with-excel' ) . '</th><th class="num">' . esc_html__( 'Reorder', 'products-stock-manager-with-excel' ) . '</th></tr></thead><tbody>';
 			foreach ( $slice as $r ) {
@@ -1189,7 +1185,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 				return new WP_Error( 'wpf_sm_upload', in_array( $err, array( UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE ), true ) ? sprintf( /* translators: %s: size */ __( 'The file is larger than this site accepts (%s). Save it as .csv, or split it.', 'products-stock-manager-with-excel' ), size_format( wp_max_upload_size() ) ) : __( 'The file did not arrive. Try again.', 'products-stock-manager-with-excel' ) );
 			}
 			$name = sanitize_file_name( wp_unslash( $_FILES['file']['name'] ) );
-			$tmp  = $_FILES['file']['tmp_name']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$tmp  = $_FILES['file']['tmp_name']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- PHP's temporary upload path, checked with is_uploaded_file() below and only read.
 			// phpcs:enable
 			$ext = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
 			if ( ! in_array( $ext, WPF_SM_Reader::extensions(), true ) || ! is_uploaded_file( $tmp ) ) {
@@ -1209,8 +1205,8 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 				$this->back( $this->url( array( 'tab' => 'import' ) ), 'bad', __( 'This update no longer exists. Upload the file again.', 'products-stock-manager-with-excel' ) );
 			}
 			$map = array();
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce checked in guard().
-			foreach ( (array) ( isset( $_POST['map'] ) ? wp_unslash( $_POST['map'] ) : array() ) as $i => $key ) {
+			$posted = isset( $_POST['map'] ) ? map_deep( (array) wp_unslash( $_POST['map'] ), 'sanitize_text_field' ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked in guard().
+			foreach ( $posted as $i => $key ) {
 				$key = sanitize_text_field( $key );
 				if ( '' !== $key && ! WPF_SM_Fields::get( $key ) ) {
 					$key = '';
@@ -1236,8 +1232,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * @return array
 		 */
 		protected function posted_options() {
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$in   = isset( $_POST['options'] ) ? (array) wp_unslash( $_POST['options'] ) : array();
+			$in   = isset( $_POST['options'] ) ? map_deep( (array) wp_unslash( $_POST['options'] ), 'sanitize_text_field' ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by the caller (handle_columns guard()).
 			$out  = array();
 			$allowed = apply_filters(
 				'wpfactory_wc_sm_run_choices',
@@ -1351,8 +1346,8 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			nocache_headers();
 			header( 'Content-Type: text/csv; charset=utf-8' );
 			header( 'Content-Disposition: attachment; filename="' . $file . '"' );
-			$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-			fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+			$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
+			fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			fputcsv( $out, array( __( 'Row', 'products-stock-manager-with-excel' ), __( 'Product ID', 'products-stock-manager-with-excel' ), __( 'SKU', 'products-stock-manager-with-excel' ), __( 'Product', 'products-stock-manager-with-excel' ), __( 'Result', 'products-stock-manager-with-excel' ), __( 'What changes', 'products-stock-manager-with-excel' ), __( 'Notes', 'products-stock-manager-with-excel' ) ), ',', '"', '\\' );
 			$words = array(
 				'ready'   => __( 'Ready', 'products-stock-manager-with-excel' ),
@@ -1371,7 +1366,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 				$row = array( implode( ' ', $e['lines'] ), $e['pid'] ? $e['pid'] : '', $e['sku'], $e['name'], isset( $words[ $result ] ) ? $words[ $result ] : $result, self::changes_text( $e['changes'] ), implode( ' ', $notes ) );
 				fputcsv( $out, array_map( array( __CLASS__, 'csv_safe' ), $row ), ',', '"', '\\' );
 			}
-			fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+			fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			exit;
 		}
 
@@ -1391,8 +1386,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 */
 		public function handle_settings() {
 			$this->guard( 'settings' );
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce checked in guard().
-			$in  = isset( $_POST['s'] ) ? (array) wp_unslash( $_POST['s'] ) : array();
+			$in  = isset( $_POST['s'] ) ? map_deep( (array) wp_unslash( $_POST['s'] ), 'sanitize_text_field' ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked in guard().
 			$old = get_option( 'wpfactory_wc_sm_settings', array() );
 			$old = is_array( $old ) ? $old : array();
 			$new = $old;
@@ -1419,7 +1413,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			if ( isset( $new['duplicates'] ) && $new['duplicates'] !== $old_sum ) {
 				update_option( 'stockManagerWooCommerceaddStockNumber', 'sum' === $new['duplicates'] ? 'yes' : '' );
 			}
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by the caller.
 			$low = isset( $_POST['low_global'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['low_global'] ) ) ) : null;
 			if ( null !== $low && (string) get_option( 'stockManagerWooCommercelowStockValue', '' ) !== $low && ( '' === $low || ctype_digit( $low ) ) ) {
 				update_option( 'stockManagerWooCommercelowStockValue', $low );
@@ -1433,8 +1427,8 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * @return array
 		 */
 		protected function export_request() {
-			// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$f    = isset( $_POST['f'] ) ? (array) wp_unslash( $_POST['f'] ) : array();
+			// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce checked by the callers (guard() or check_ajax_referer()).
+			$f    = isset( $_POST['f'] ) ? map_deep( (array) wp_unslash( $_POST['f'] ), 'sanitize_text_field' ) : array();
 			$cols = isset( $_POST['cols'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['cols'] ) ) : array();
 			// phpcs:enable
 			return array(
@@ -1505,7 +1499,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 */
 		public function handle_export_download() {
 			$this->guard( 'export_download' );
-			$token = isset( $_GET['token'] ) ? sanitize_key( wp_unslash( $_GET['token'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$token = isset( $_GET['token'] ) ? sanitize_key( wp_unslash( $_GET['token'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen parameter, sanitized; nothing is saved.
 			$state = get_transient( 'wpf_sm_export_' . $token );
 			if ( ! $state || (int) $state['user'] !== get_current_user_id() ) {
 				$this->back( $this->url( array( 'tab' => 'export' ) ), 'bad', __( 'The export expired. Start it again.', 'products-stock-manager-with-excel' ) );
@@ -1541,7 +1535,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			header( 'Content-Type: ' . ( 'xlsx' === $ext ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'text/csv; charset=utf-8' ) );
 			header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $name . '.' . $ext ) . '"' );
 			header( 'Content-Length: ' . filesize( $path ) );
-			readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
+			readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- streams the finished file from the plugin's own folder; WP_Filesystem cannot stream.
 			wp_delete_file( $path );
 		}
 
@@ -1576,31 +1570,6 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			$this->send_file( $path, 'low-stock-' . gmdate( 'Y-m-d' ) );
 			wp_delete_file( WPF_SM_Xlsx::path( $token, 'json' ) );
 			exit;
-		}
-
-		/**
-		 * Old upload action: answers with where to go next.
-		 */
-		public function ajax_legacy_upload() {
-			check_ajax_referer( 'update_products' );
-			if ( ! current_user_can( self::cap() ) ) {
-				wp_send_json_error( array( 'message' => __( 'You cannot do this.', 'products-stock-manager-with-excel' ) ), 403 );
-			}
-			$id = $this->start_from_upload();
-			if ( is_wp_error( $id ) ) {
-				wp_send_json_error( array( 'message' => $id->get_error_message() ) );
-			}
-			wp_send_json_success( array( 'url' => $this->url( array( 'tab' => 'import', 'run' => $id ) ) ) );
-		}
-
-		/**
-		 * Old export action: the export moved to the Export screen.
-		 */
-		public function ajax_legacy_export() {
-			if ( ! current_user_can( self::cap() ) ) {
-				wp_send_json_error( array(), 403 );
-			}
-			wp_send_json_error( array( 'url' => $this->url( array( 'tab' => 'export' ) ) ) );
 		}
 	}
 

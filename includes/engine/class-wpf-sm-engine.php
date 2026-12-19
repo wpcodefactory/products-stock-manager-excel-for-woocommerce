@@ -36,7 +36,6 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 				'stock_mode'     => 'set',   // set or add.
 				'duplicates'     => 'last',  // last or sum.
 				'untracked'      => 'skip',  // skip or track.
-				'missing'        => 'leave', // leave, outofstock or zero (Pro offers the choice).
 				'price_warn'     => 50,      // Percent.
 				'zero_regular'   => 'skip',  // skip (as before) or save.
 				'header_line'    => 1,
@@ -423,7 +422,7 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 			$out    = array();
 			foreach ( array_chunk( $values, 400 ) as $part ) {
 				$in   = implode( ',', array_fill( 0, count( $part ), '%s' ) );
-				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT pm.post_id, pm.meta_value FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = %s AND pm.meta_value IN ($in) AND p.post_type IN ('product','product_variation') AND p.post_status NOT IN ('trash','auto-draft') ORDER BY pm.post_id", array_merge( array( $meta ), $part ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT pm.post_id, pm.meta_value FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = %s AND pm.meta_value IN ($in) AND p.post_type IN ('product','product_variation') AND p.post_status NOT IN ('trash','auto-draft') ORDER BY pm.post_id", array_merge( array( $meta ), $part ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- no core function does this query; values are prepared or cast to int.
 				foreach ( $rows as $r ) {
 					$k = strtolower( trim( $r->meta_value ) );
 					if ( ! isset( $out[ $k ] ) ) {
@@ -512,28 +511,6 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 					$items[ $i ]['notes'][] = array( 'sum' === $opts['duplicates'] ? 'dup_sum' : 'dup_last', implode( ', ', $item['lines'] ) );
 				}
 			}
-			$missing_note = '';
-			if ( 'leave' !== $opts['missing'] ) {
-				if ( 0 === $matched ) {
-					$missing_note = 'missing_none';
-				} elseif ( $rows > 0 && ( $rows - $matched ) / $rows > 0.5 ) {
-					$missing_note = 'missing_many';
-				} else {
-					foreach ( self::missing_ids( array_keys( $index ), $opts['missing'] ) as $pid ) {
-						$items[] = array(
-							'lines'   => array(),
-							'pid'     => $pid,
-							'via'     => 'missing',
-							'values'  => 'zero' === $opts['missing'] || self::manages_stock( $pid ) ? array( 'stock' => 0 ) : array( 'stock_status' => 'outofstock' ),
-							'bad'     => array(),
-							'notes'   => array( array( 'missing_' . $opts['missing'] ) ),
-							'info'    => array(),
-							'keys'    => array(),
-							'missing' => 1,
-						);
-					}
-				}
-			}
 			WPF_SM_Runs::drop( $id, 'items' );
 			$n = 0;
 			foreach ( array_chunk( $items, self::ITEMS ) as $chunk ) {
@@ -548,48 +525,12 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 					'item_chunks'  => $n,
 					'rows_read'    => $rows,
 					'rows_matched' => $matched,
-					'missing_note' => $missing_note,
 					'counts'       => array(
 						'ready' => 0,
 						'check' => 0,
 						'skip'  => 0,
 						'same'  => 0,
 					),
-				)
-			);
-		}
-
-		/**
-		 * Products and variations not in the file that the "items not in the file" rule may change: they track stock
-		 * (for "zero"), or are simple products and variations (for "out of stock"). Never variable parents, grouped,
-		 * external products or services that do not track stock.
-		 *
-		 * @param array  $seen Product ids in the file.
-		 * @param string $rule outofstock or zero.
-		 * @return array
-		 */
-		protected static function missing_ids( $seen, $rule ) {
-			global $wpdb;
-			$sql  = "SELECT p.ID FROM {$wpdb->posts} p
-				LEFT JOIN {$wpdb->postmeta} ms ON ms.post_id = p.ID AND ms.meta_key = '_manage_stock'
-				WHERE p.post_status IN ('publish','private','draft','pending','future')
-				AND ( p.post_type = 'product_variation' OR ( p.post_type = 'product' AND EXISTS (
-					SELECT 1 FROM {$wpdb->term_relationships} tr JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id
-					JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
-					WHERE tr.object_id = p.ID AND tt.taxonomy = 'product_type' AND t.slug = 'simple' ) ) )";
-			if ( 'zero' === $rule ) {
-				$sql .= " AND ms.meta_value = 'yes'";
-			} else {
-				$sql .= " AND ( ms.meta_value = 'yes' OR NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} v WHERE v.post_id = p.ID AND v.meta_key = '_virtual' AND v.meta_value = 'yes' ) )";
-			}
-			$ids  = array_map( 'intval', $wpdb->get_col( $sql ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
-			$seen = array_flip( array_map( 'intval', $seen ) );
-			return array_values(
-				array_filter(
-					$ids,
-					function ( $pid ) use ( $seen ) {
-						return ! isset( $seen[ $pid ] );
-					}
 				)
 			);
 		}
