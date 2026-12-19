@@ -1,0 +1,58 @@
+name: SVN deploy in parts (one-off)
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to deploy (tag without the v)
+        required: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ inputs.version }}
+          path: src
+      - name: Install SVN
+        run: sudo apt-get update -q && sudo apt-get install -y -q subversion rsync
+      - name: Commit trunk in parts, then tag
+        env:
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SLUG: ${{ secrets.SVN_PLUGIN_SLUG }}
+          V: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          URL="https://plugins.svn.wordpress.org/$SLUG"
+          AUTH=(--username "$SVN_USERNAME" --password "$SVN_PASSWORD" --non-interactive --no-auth-cache)
+          if svn info "$URL/tags/$V" > /dev/null 2>&1; then echo "tags/$V already exists"; exit 1; fi
+          svn checkout -q --depth immediates "$URL" svn
+          cd svn
+          svn update -q --set-depth infinity trunk
+          rsync -rc --exclude-from="$GITHUB_WORKSPACE/src/.distignore" "$GITHUB_WORKSPACE/src/" trunk/ --delete --delete-excluded
+          svn add . --force -q
+          # Delete only the top-most missing paths (children go with their parent).
+          svn status | grep '^!' | sed -E 's/^!\s+(L\s+)?//' | sort > ../missing.txt || true
+          prev=""
+          while IFS= read -r p; do
+            if [ -n "$prev" ] && [[ "$p" == "$prev"/* ]]; then continue; fi
+            svn rm -q "$p@"; prev="$p"
+          done < ../missing.txt
+          echo "Changes: $(svn status | wc -l)"
+          # Part 1: each vendor package folder on its own.
+          if [ -d trunk/vendor ]; then
+            for d in trunk/vendor/*/; do
+              d=${d%/}
+              if [ -n "$(svn status "$d")" ]; then
+                echo "Commit $d ($(svn status "$d" | wc -l) changes)"
+                svn commit -q -m "Update to version $V from GitHub: $d" "${AUTH[@]}" "$d"
+              fi
+            done
+          fi
+          svn update -q
+          # Part 2: everything else.
+          echo "Commit the rest ($(svn status | wc -l) changes)"
+          svn commit -q -m "Update to version $V from GitHub" "${AUTH[@]}"
+          # Tag on the server (no upload).
+          svn copy -q "$URL/trunk" "$URL/tags/$V" -m "Tagging version $V" "${AUTH[@]}"
+          echo "Done: tags/$V"
