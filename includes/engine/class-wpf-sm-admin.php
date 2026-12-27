@@ -465,6 +465,9 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 				case 'untracked':
 					/* translators: %s: stock number */
 					return sprintf( __( 'This product does not track stock, so the stock number %s is not saved. Turn on "Track stock" for it, or choose "Turn tracking on" in Settings.', 'products-stock-manager-with-excel' ), $p[0] );
+				case 'parent_stock':
+					/* translators: %s: stock number */
+					return sprintf( __( 'This variation uses the stock of its product, so the stock number %s is not saved. Put the number on the product\'s row, turn on "Manage stock" for the variation, or choose "Turn tracking on" in Settings.', 'products-stock-manager-with-excel' ), $p[0] );
 				case 'status_follows':
 					return __( 'This product tracks stock, so its stock status follows the stock number. Change the stock instead.', 'products-stock-manager-with-excel' );
 				case 'below_zero':
@@ -1203,6 +1206,9 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			$run = WPF_SM_Runs::get( $id );
 			if ( ! $run ) {
 				$this->back( $this->url( array( 'tab' => 'import' ) ), 'bad', __( 'This update no longer exists. Upload the file again.', 'products-stock-manager-with-excel' ) );
+			}
+			if ( ! WPF_SM_Engine::columns_open( $run ) ) {
+				$this->back( $this->url( array( 'tab' => 'import', 'run' => $id ) ), 'warn', __( 'This update is already saved, so its columns cannot change. To change it, undo it on the Backups tab and upload the file again.', 'products-stock-manager-with-excel' ) );
 			}
 			$map = array();
 			$posted = isset( $_POST['map'] ) ? map_deep( (array) wp_unslash( $_POST['map'] ), 'sanitize_text_field' ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked in guard().

@@ -22,6 +22,13 @@ if ( ! class_exists( 'WPF_SM_AI' ) ) :
 		const ALIASES = 'wpfactory_wc_sm_aliases';
 
 		/**
+		 * Forms of the AI buttons on this page, printed at its end.
+		 *
+		 * @var array
+		 */
+		protected static $forms = array();
+
+		/**
 		 * Hooks.
 		 */
 		public static function init() {
@@ -31,6 +38,7 @@ if ( ! class_exists( 'WPF_SM_AI' ) ) :
 			add_action( 'wpfactory_wc_sm_columns_tools', array( __CLASS__, 'columns_button' ), 10, 2 );
 			add_action( 'wpfactory_wc_sm_run_notes', array( __CLASS__, 'matches_card' ), 20, 2 );
 			add_action( 'wpfactory_wc_sm_lowstock_tools', array( __CLASS__, 'reorder_card' ), 20, 3 );
+			add_action( 'admin_footer', array( __CLASS__, 'print_forms' ) );
 			foreach ( array( 'columns', 'matches', 'use_matches', 'reorder' ) as $a ) {
 				add_action( 'admin_post_wpf_sm_ai_' . $a, array( __CLASS__, 'handle_' . $a ) );
 			}
@@ -90,15 +98,30 @@ if ( ! class_exists( 'WPF_SM_AI' ) ) :
 				}
 				return;
 			}
-			echo '<form class="wpf-sm-inline wpf-sm-ai-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-			wp_nonce_field( 'wpf_sm_ai_' . $action );
-			echo '<input type="hidden" name="action" value="wpf_sm_ai_' . esc_attr( $action ) . '">';
+			// The button can sit inside the page's own form (the columns step), and forms cannot be nested: the
+			// button and its inputs point to a form printed at the end of the page, outside every other form.
+			$id      = 'wpf-sm-ai-' . sanitize_key( $action );
+			$hidden  = '<form id="' . esc_attr( $id ) . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+			$hidden .= wp_nonce_field( 'wpf_sm_ai_' . $action, '_wpnonce', true, false );
+			$hidden .= '<input type="hidden" name="action" value="wpf_sm_ai_' . esc_attr( $action ) . '">';
 			foreach ( $fields as $k => $v ) {
-				echo '<input type="hidden" name="' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '">';
+				$hidden .= '<input type="hidden" name="' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '">';
 			}
+			self::$forms[ $id ] = $hidden . '</form>';
+			echo '<span class="wpf-sm-ai-form">';
 			echo wp_kses( $extra, self::allowed_html() );
 			/* translators: %s: number of credits */
-			echo '<button class="wpf-sm-btn secondary wpf-sm-ai" type="submit">' . wp_kses( $icon, self::allowed_html() ) . esc_html( $label ) . '<span class="wpf-sm-sub-inline">' . esc_html( sprintf( _n( 'about %s credit', 'about %s credits', max( 1, $credits ), 'products-stock-manager-with-excel' ), number_format_i18n( max( 1, $credits ) ) ) ) . '</span></button></form>';
+			echo '<button class="wpf-sm-btn secondary wpf-sm-ai" type="submit" form="' . esc_attr( $id ) . '">' . wp_kses( $icon, self::allowed_html() ) . esc_html( $label ) . '<span class="wpf-sm-sub-inline">' . esc_html( sprintf( _n( 'about %s credit', 'about %s credits', max( 1, $credits ), 'products-stock-manager-with-excel' ), number_format_i18n( max( 1, $credits ) ) ) ) . '</span></button></span>';
+		}
+
+		/**
+		 * Print the AI buttons' forms at the end of the page, outside the page's own forms.
+		 */
+		public static function print_forms() {
+			foreach ( self::$forms as $html ) {
+				echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built in button() from escaped parts.
+			}
+			self::$forms = array();
 		}
 
 		/**
@@ -126,6 +149,7 @@ if ( ! class_exists( 'WPF_SM_AI' ) ) :
 					'min'   => true,
 					'max'   => true,
 					'value' => true,
+					'form'  => true,
 				),
 			);
 		}
@@ -685,8 +709,16 @@ if ( ! class_exists( 'WPF_SM_AI' ) ) :
 			$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT IF(l.variation_id > 0, l.variation_id, l.product_id) id, FLOOR(DATEDIFF(%s, l.date_created) / 7) wk, SUM(l.product_qty) qty FROM {$t} l JOIN {$s} o ON o.order_id = l.order_id WHERE l.date_created >= %s AND o.status NOT IN ('wc-refunded','wc-cancelled','wc-failed','wc-pending','wc-checkout-draft','trash') GROUP BY id, wk", current_time( 'mysql', 1 ), $since ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table names from $wpdb->prefix.
 			$out   = array();
 			$want  = array_flip( array_map( 'intval', $ids ) );
+			// A variation that uses its product's stock counts for the product.
+			$owner = array();
+			foreach ( array_keys( $want ) as $pid ) {
+				$p = wc_get_product( $pid );
+				foreach ( $p ? WPF_SM_Export::shared_stock_children( $p ) : array() as $cid ) {
+					$owner[ $cid ] = $pid;
+				}
+			}
 			foreach ( $rows as $r ) {
-				$id = (int) $r->id;
+				$id = isset( $owner[ (int) $r->id ] ) ? $owner[ (int) $r->id ] : (int) $r->id;
 				$wk = (int) $r->wk;
 				if ( ! isset( $want[ $id ] ) || $wk < 0 || $wk > 11 ) {
 					continue;
@@ -712,7 +744,7 @@ if ( ! class_exists( 'WPF_SM_AI' ) ) :
 			}
 			$saved = get_transient( 'wpf_sm_ai_reorder_' . get_current_user_id() );
 			echo '<section class="wpf-sm-card"><div class="wpf-sm-card-head"><h2>' . esc_html__( 'What to reorder', 'products-stock-manager-with-excel' ) . '</h2>';
-			$lead  = '<label class="wpf-sm-inline-field">' . esc_html__( 'Days until a new order arrives', 'products-stock-manager-with-excel' ) . ' <input type="number" name="lead" min="0" max="180" value="' . (int) ( $saved ? $saved['lead'] : 14 ) . '"></label>';
+			$lead  = '<label class="wpf-sm-inline-field">' . esc_html__( 'Days until a new order arrives', 'products-stock-manager-with-excel' ) . ' <input type="number" name="lead" form="wpf-sm-ai-reorder" min="0" max="180" value="' . (int) ( $saved ? $saved['lead'] : 14 ) . '"></label>';
 			self::button( 'reorder', array( 'show' => $a['show'], 'days' => $a['days'], 'cover' => $a['cover'] ), __( 'Suggest reorder with AI', 'products-stock-manager-with-excel' ), (int) ceil( min( 40, count( $rows ) ) / 8 ), $lead );
 			echo '</div>';
 			if ( $saved && ! empty( $saved['items'] ) ) {

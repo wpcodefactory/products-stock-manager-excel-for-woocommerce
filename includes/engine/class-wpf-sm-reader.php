@@ -341,7 +341,9 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 			foreach ( $rows as $k => $r ) {
 				$r = array_map(
 					function ( $c ) {
-						return trim( (string) $c, " \t\n\r\0\x0B\xC2\xA0" );
+						// Spaces and non-breaking spaces, as whole characters: a byte list would cut "à" (C3 A0).
+						$t = preg_replace( '/^[\s\x{00A0}]+|[\s\x{00A0}]+$/u', '', (string) $c );
+						return null === $t ? trim( (string) $c ) : $t;
 					},
 					(array) $r
 				);

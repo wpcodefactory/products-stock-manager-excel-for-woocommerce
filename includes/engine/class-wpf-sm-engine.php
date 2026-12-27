@@ -133,15 +133,31 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 		}
 
 		/**
+		 * Whether a run's columns can still change: nothing is saved yet and nothing is being saved.
+		 *
+		 * @param array $run Run.
+		 * @return bool
+		 */
+		public static function columns_open( $run ) {
+			return 'restore' !== $run['source']
+				&& in_array( $run['state'], array( 'new', 'resolving', 'merging', 'comparing', 'planned' ), true )
+				&& ! WPF_SM_Runs::count_chunks( (int) $run['id'], 'result' )
+				&& ! WPF_SM_Runs::count_chunks( (int) $run['id'], 'backup' );
+		}
+
+		/**
 		 * Confirm columns and choices, then start checking.
 		 *
 		 * @param int   $id      Run id.
 		 * @param array $map     Column index => field key.
 		 * @param array $options Choices.
-		 * @return array Run.
+		 * @return array Run (unchanged when the columns can no longer change).
 		 */
 		public static function confirm_columns( $id, $map, $options = array() ) {
-			$run  = WPF_SM_Runs::get( $id );
+			$run = WPF_SM_Runs::get( $id );
+			if ( ! $run || ! self::columns_open( $run ) ) {
+				return $run; // Saved or saving: the result and the backup (undo) must stay.
+			}
 			$opts = wp_parse_args( $options, $run['options'] );
 			foreach ( array( 'resolve', 'items', 'plan', 'result', 'backup' ) as $kind ) {
 				WPF_SM_Runs::drop( $id, $kind );
@@ -231,7 +247,7 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 			$n      = (int) $run['cursor'];
 			$rows   = WPF_SM_Runs::chunk( $id, 'rows', $n );
 			$map    = array_map( 'strval', (array) $run['map'] );
-			$opts   = $run['options'];
+			$opts   = array_merge( (array) $run['options'], array( 'kind' => isset( $run['kind'] ) ? $run['kind'] : '' ) );
 			$out    = array();
 			$skus   = array();
 			$gtins  = array();
@@ -372,7 +388,10 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 			}
 			switch ( $field['kind'] ) {
 				case 'number':
-					$n = WPF_SM_Fields::parse_number( $raw );
+					// Excel number cells always use a dot for decimals; typed text can be "1.250" for 1250.
+					$whole = 'stock' !== $key || 1.0 === (float) wc_stock_amount( 1.5 );
+					$typed = empty( $opts['kind'] ) || ! in_array( $opts['kind'], array( 'xlsx', 'xls' ), true );
+					$n     = WPF_SM_Fields::parse_number( $raw, $whole && $typed );
 					if ( null === $n ) {
 						return array( 'error' => 'not_number' );
 					}
@@ -680,14 +699,16 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 					unset( $values[ $key ] );
 				}
 			}
-			$manage = isset( $values['manage_stock'] ) ? 'yes' === $values['manage_stock'] : $p->get_manage_stock();
-			if ( isset( $values['stock'] ) && ! $manage ) {
+			// A variation can use its product's stock: WooCommerce then says "parent", which is not stock of its own.
+			$shared = ! isset( $values['manage_stock'] ) && $p->is_type( 'variation' ) && ! $p->get_manage_stock( 'edit' ) && 'parent' === $p->get_manage_stock();
+			$manage = isset( $values['manage_stock'] ) ? 'yes' === $values['manage_stock'] : (bool) $p->get_manage_stock();
+			if ( isset( $values['stock'] ) && ( ! $manage || $shared ) ) {
 				if ( 'track' === $opts['untracked'] ) {
 					$values['manage_stock'] = 'yes';
 					$manage                 = true;
 					$entry['notes'][]       = array( 'track_on' );
 				} else {
-					$entry['notes'][] = array( 'untracked', $values['stock'] );
+					$entry['notes'][] = array( $shared ? 'parent_stock' : 'untracked', $values['stock'] );
 					unset( $values['stock'] );
 				}
 			}
@@ -762,7 +783,7 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 				}
 			}
 			foreach ( $entry['notes'] as $note ) {
-				if ( in_array( $note[0], array( 'sku_other', 'id_fallback', 'dup_last', 'untracked', 'status_follows' ), true ) ) {
+				if ( in_array( $note[0], array( 'sku_other', 'id_fallback', 'dup_last', 'untracked', 'parent_stock', 'status_follows' ), true ) ) {
 					$warn = true;
 				}
 			}
@@ -783,7 +804,7 @@ if ( ! class_exists( 'WPF_SM_Engine' ) ) :
 		 */
 		protected static function has_skip_note( $notes ) {
 			foreach ( $notes as $n ) {
-				if ( in_array( $n[0], array( 'not_for_type', 'untracked', 'status_follows', 'grouped', 'not_product' ), true ) ) {
+				if ( in_array( $n[0], array( 'not_for_type', 'untracked', 'parent_stock', 'status_follows', 'grouped', 'not_product' ), true ) ) {
 					return true;
 				}
 			}
