@@ -313,6 +313,41 @@ if ( ! class_exists( 'WPF_SM_Export' ) ) :
 		}
 
 		/**
+		 * Variations that sell from their product's stock: the product tracks stock and they do not.
+		 *
+		 * @param WC_Product $p Product.
+		 * @return int[]
+		 */
+		public static function shared_stock_children( $p ) {
+			if ( ! $p->is_type( 'variable' ) || ! $p->get_manage_stock( 'edit' ) ) {
+				return array();
+			}
+			$out = array();
+			foreach ( $p->get_children() as $cid ) {
+				$v = wc_get_product( $cid );
+				if ( $v && ! $v->get_manage_stock( 'edit' ) ) {
+					$out[] = (int) $cid;
+				}
+			}
+			return $out;
+		}
+
+		/**
+		 * Units sold of a product's own stock: its own sales, plus those of variations that use its stock.
+		 *
+		 * @param WC_Product $p     Product.
+		 * @param array      $sales id => qty, from sales().
+		 * @return float
+		 */
+		public static function sold( $p, $sales ) {
+			$sold = isset( $sales[ $p->get_id() ] ) ? (float) $sales[ $p->get_id() ] : 0;
+			foreach ( self::shared_stock_children( $p ) as $cid ) {
+				$sold += isset( $sales[ $cid ] ) ? (float) $sales[ $cid ] : 0;
+			}
+			return $sold;
+		}
+
+		/**
 		 * Low stock rows: products and variations that track stock, with stock, level, sold, days left, reorder.
 		 *
 		 * @param string $show  low (at or under the level, and out of stock), out, all.
@@ -340,7 +375,7 @@ if ( ! class_exists( 'WPF_SM_Export' ) ) :
 				if ( ( 'low' === $show && ! $low && ! $out ) || ( 'out' === $show && ! $out ) ) {
 					continue;
 				}
-				$sold    = null === $sales ? null : ( isset( $sales[ (int) $id ] ) ? $sales[ (int) $id ] : 0 );
+				$sold    = null === $sales ? null : self::sold( $p, $sales );
 				$rate    = $sold ? $sold / max( 1, $days ) : 0;
 				$left    = $rate > 0 ? max( 0, (int) floor( $qty / $rate ) ) : null;
 				$reorder = $rate > 0 ? max( 0, (int) ceil( $rate * $cover - $qty ) ) : null;

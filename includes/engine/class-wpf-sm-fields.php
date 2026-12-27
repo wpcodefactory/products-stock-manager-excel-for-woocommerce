@@ -325,34 +325,43 @@ if ( ! class_exists( 'WPF_SM_Fields' ) ) :
 		}
 
 		/**
-		 * Number from a cell: "1,234.50", "1.234,50", "12 €", "$12". Null when not a number.
+		 * Number from a cell: "1,234.50", "1.234,50", "12 €", "$12", "Rs. 500", "0,125". Null when not a number.
+		 * One comma before exactly three digits is a thousand ("1,250"); one dot is a decimal ("1.250" is 1.25),
+		 * except in a whole number field, where it is a thousand too.
 		 *
-		 * @param mixed $value Cell.
+		 * @param mixed $value Value.
+		 * @param bool  $whole The field takes whole numbers only (stock) and the cell was typed, not an Excel number.
 		 * @return float|null
 		 */
-		public static function parse_number( $value ) {
+		public static function parse_number( $value, $whole = false ) {
 			if ( is_int( $value ) || is_float( $value ) ) {
 				return (float) $value;
 			}
 			$s = trim( (string) $value );
-			$s = preg_replace( '/[^\d,.\-]/u', '', $s );
-			if ( '' === $s || '-' === $s ) {
-				return null;
+			// Words and their abbreviation dot ("Rs.", "kg", "EUR") are not part of the number.
+			$t = preg_replace( '/\p{L}+\.?/u', '', $s );
+			if ( null === $t ) {
+				$t = preg_replace( '/[A-Za-z]+\.?/', '', $s ); // Not UTF-8.
 			}
-			$last_comma = strrpos( $s, ',' );
-			$last_dot   = strrpos( $s, '.' );
-			if ( false !== $last_comma && false !== $last_dot ) {
-				if ( $last_comma > $last_dot ) {
-					$s = str_replace( '.', '', $s );
-					$s = str_replace( ',', '.', $s );
-				} else {
-					$s = str_replace( ',', '', $s );
-				}
-			} elseif ( false !== $last_comma ) {
-				// "12,5" is a decimal, "1,250" is a thousand.
-				$s = ( strlen( $s ) - $last_comma - 1 === 3 && substr_count( $s, ',' ) >= 1 && strlen( $s ) > 4 ) ? str_replace( ',', '', $s ) : str_replace( ',', '.', $s );
+			$s = (string) preg_replace( '/[^\d,.\-]/', '', (string) $t );
+			if ( ! preg_match( '/^-?[\d,.]*\d[\d,.]*$/', $s ) ) {
+				return null; // Nothing left, or a minus inside ("10-20", a date).
 			}
-			return is_numeric( $s ) ? (float) $s : null;
+			$sign   = '-' === $s[0] ? -1 : 1;
+			$s      = ltrim( $s, '-' );
+			$commas = substr_count( $s, ',' );
+			$dots   = substr_count( $s, '.' );
+			if ( $commas && $dots ) {
+				// The last one is the decimal separator.
+				$s = strrpos( $s, ',' ) > strrpos( $s, '.' ) ? str_replace( array( '.', ',' ), array( '', '.' ), $s ) : str_replace( ',', '', $s );
+			} elseif ( preg_match( '/^[1-9]\d{0,2}(,\d{3})+$/', $s ) ) {
+				$s = str_replace( ',', '', $s ); // "1,250", "1,250,000".
+			} elseif ( preg_match( $whole ? '/^[1-9]\d{0,2}(\.\d{3})+$/' : '/^[1-9]\d{0,2}(\.\d{3}){2,}$/', $s ) ) {
+				$s = str_replace( '.', '', $s ); // "1.250.000", and "1.250" in stock.
+			} else {
+				$s = str_replace( ',', '.', $s ); // "12,5", "0,125".
+			}
+			return is_numeric( $s ) ? $sign * (float) $s : null;
 		}
 	}
 

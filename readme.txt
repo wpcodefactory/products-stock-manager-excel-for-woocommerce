@@ -83,6 +83,14 @@ What Stock Manager sends, only when you click an AI button: for "Match columns w
 
 == Changelog ==
 
+= Unreleased =
+* Fix - AI on the columns step: "Check the file" and the column menus work when the "Match columns with AI" button shows.
+* Fix - Opening an old columns page after an update was saved no longer clears its result and backup.
+* Fix - A stock number for a variation that uses its product's stock is now skipped with the reason, or turns on the variation's own stock when "Turn tracking on" is chosen.
+* Fix - Low stock report and AI reorder count the units sold through variations for products that hold the stock.
+* Fix - Numbers typed as text: "Rs. 500" is 500, "0,125" is 0.125, and a stock of "1.250" in a .csv file is 1250.
+* Fix - SKUs and names that end with a letter such as à keep it when the file is read.
+
 = 4.1.1 - 19/12/2026 =
 * Tested up to: 7.2.
 * Dev - Bundled libraries moved to vendor/ with prefixed namespaces; chart renderers, PDF writers, tests and hidden files left out of the plugin.
