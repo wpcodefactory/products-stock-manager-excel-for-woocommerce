@@ -4,7 +4,7 @@ Tags: stock, inventory, excel, csv, woocommerce
 Requires at least: 6.2
 Requires PHP: 8.1
 Tested up to: 7.2
-Stable tag: 4.1.1
+Stable tag: 4.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,7 +83,7 @@ What Stock Manager sends, only when you click an AI button: for "Match columns w
 
 == Changelog ==
 
-= Unreleased =
+= 4.1.2 - 27/12/2026 =
 * Fix - AI on the columns step: "Check the file" and the column menus work when the "Match columns with AI" button shows.
 * Fix - Opening an old columns page after an update was saved no longer clears its result and backup.
 * Fix - A stock number for a variation that uses its product's stock is now skipped with the reason, or turns on the variation's own stock when "Turn tracking on" is chosen.
