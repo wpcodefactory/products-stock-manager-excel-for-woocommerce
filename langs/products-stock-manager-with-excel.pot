@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stock Manager with Excel for WooCommerce 4.1.2\n"
+"Project-Id-Version: Stock Manager with Excel for WooCommerce 4.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/products-stock-manager-excel-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T17:05:13+00:00\n"
+"POT-Creation-Date: 2026-12-28T12:06:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: products-stock-manager-with-excel\n"
@@ -36,7 +36,7 @@ msgstr ""
 
 #: includes/class-wpfactory-wc-sm.php:152
 #: includes/engine/class-wpf-sm-admin.php:181
-#: includes/engine/class-wpf-sm-admin.php:1124
+#: includes/engine/class-wpf-sm-admin.php:1114
 msgid "Settings"
 msgstr ""
 
@@ -68,7 +68,7 @@ msgid "Your file is ready. The download starts now."
 msgstr ""
 
 #: includes/engine/class-wpf-sm-admin.php:177
-#: includes/engine/class-wpf-sm-admin.php:952
+#: includes/engine/class-wpf-sm-admin.php:942
 msgid "Update stock"
 msgstr ""
 
@@ -82,7 +82,7 @@ msgstr ""
 
 #. translators: %s: number
 #: includes/engine/class-wpf-sm-admin.php:180
-#: includes/engine/class-wpf-sm-admin.php:1076
+#: includes/engine/class-wpf-sm-admin.php:1066
 msgid "Low stock"
 msgstr ""
 
@@ -102,548 +102,548 @@ msgstr ""
 msgid "Stock Manager sections"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:307
-#: includes/engine/class-wpf-sm-admin.php:1316
-#: includes/engine/class-wpf-sm-admin.php:1474
-#: includes/engine/class-wpf-sm-admin.php:1490
+#: includes/engine/class-wpf-sm-admin.php:308
+#: includes/engine/class-wpf-sm-admin.php:1314
+#: includes/engine/class-wpf-sm-admin.php:1470
+#: includes/engine/class-wpf-sm-admin.php:1486
 #: includes/engine/class-wpf-sm-ai.php:284
 msgid "You cannot do this."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:337
+#: includes/engine/class-wpf-sm-admin.php:330
 msgid "Sale starts"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:338
+#: includes/engine/class-wpf-sm-admin.php:331
 msgid "Sale ends"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:363
+#: includes/engine/class-wpf-sm-admin.php:356
 msgid "(empty)"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:370
+#: includes/engine/class-wpf-sm-admin.php:363
 #: includes/engine/class-wpf-sm-export.php:252
 #: includes/engine/class-wpf-sm-fields.php:318
 msgid "Yes"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:370
+#: includes/engine/class-wpf-sm-admin.php:363
 #: includes/engine/class-wpf-sm-export.php:252
 #: includes/engine/class-wpf-sm-fields.php:321
 msgid "No"
 msgstr ""
 
 #. translators: 1: field, 2: old value, 3: new value, 4: number added
-#: includes/engine/class-wpf-sm-admin.php:389
+#: includes/engine/class-wpf-sm-admin.php:382
 #, php-format
 msgid "%1$s: %2$s to %3$s (%4$s)"
 msgstr ""
 
 #. translators: 1: field, 2: old value, 3: new value
-#: includes/engine/class-wpf-sm-admin.php:392
+#: includes/engine/class-wpf-sm-admin.php:385
 #, php-format
 msgid "%1$s: %2$s to %3$s"
 msgstr ""
 
 #. translators: %s: SKU
-#: includes/engine/class-wpf-sm-admin.php:411
+#: includes/engine/class-wpf-sm-admin.php:404
 #, php-format
 msgid "SKU \"%s\" belongs to another product; the ID was used."
 msgstr ""
 
 #. translators: %s: ID
-#: includes/engine/class-wpf-sm-admin.php:414
+#: includes/engine/class-wpf-sm-admin.php:407
 #, php-format
 msgid "No product with ID %s, so the SKU or GTIN was used."
 msgstr ""
 
 #. translators: %s: ID
-#: includes/engine/class-wpf-sm-admin.php:417
+#: includes/engine/class-wpf-sm-admin.php:410
 #, php-format
 msgid "ID %s is not a product."
 msgstr ""
 
 #. translators: %s: ID
-#: includes/engine/class-wpf-sm-admin.php:420
+#: includes/engine/class-wpf-sm-admin.php:413
 #, php-format
 msgid "No product with ID %s."
 msgstr ""
 
 #. translators: %s: SKU
-#: includes/engine/class-wpf-sm-admin.php:423
+#: includes/engine/class-wpf-sm-admin.php:416
 #, php-format
 msgid "No product with SKU \"%s\"."
 msgstr ""
 
 #. translators: %s: GTIN
-#: includes/engine/class-wpf-sm-admin.php:426
+#: includes/engine/class-wpf-sm-admin.php:419
 #, php-format
 msgid "No product with GTIN \"%s\"."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:428
+#: includes/engine/class-wpf-sm-admin.php:421
 msgid "No ID, SKU or GTIN in this row."
 msgstr ""
 
 #. translators: 1: field, 2: cell
-#: includes/engine/class-wpf-sm-admin.php:431
+#: includes/engine/class-wpf-sm-admin.php:424
 #, php-format
 msgid "%1$s: \"%2$s\" is not a number."
 msgstr ""
 
 #. translators: 1: field, 2: cell
-#: includes/engine/class-wpf-sm-admin.php:434
+#: includes/engine/class-wpf-sm-admin.php:427
 #, php-format
 msgid "%1$s: %2$s is below 0."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:436
+#: includes/engine/class-wpf-sm-admin.php:429
 msgid "A regular price of 0 is not saved (Settings can change this)."
 msgstr ""
 
 #. translators: 1: field, 2: cell
-#: includes/engine/class-wpf-sm-admin.php:439
+#: includes/engine/class-wpf-sm-admin.php:432
 #, php-format
 msgid "%1$s: \"%2$s\" is not a stock status. Use In stock, Out of stock or On backorder."
 msgstr ""
 
 #. translators: 1: field, 2: cell
-#: includes/engine/class-wpf-sm-admin.php:442
+#: includes/engine/class-wpf-sm-admin.php:435
 #, php-format
 msgid "%1$s: \"%2$s\" is not Yes or No."
 msgstr ""
 
 #. translators: 1: field, 2: cell
-#: includes/engine/class-wpf-sm-admin.php:445
+#: includes/engine/class-wpf-sm-admin.php:438
 #, php-format
 msgid "%1$s: \"%2$s\" is not a date."
 msgstr ""
 
 #. translators: %s: row numbers
-#: includes/engine/class-wpf-sm-admin.php:448
+#: includes/engine/class-wpf-sm-admin.php:441
 #, php-format
 msgid "Same product in rows %s: the last row is used."
 msgstr ""
 
 #. translators: %s: row numbers
-#: includes/engine/class-wpf-sm-admin.php:451
+#: includes/engine/class-wpf-sm-admin.php:444
 #, php-format
 msgid "Same product in rows %s: the stock numbers are added up."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:453
+#: includes/engine/class-wpf-sm-admin.php:446
 msgid "Not in the file: stock set to 0."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:455
+#: includes/engine/class-wpf-sm-admin.php:448
 msgid "Not in the file: marked out of stock."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:457
+#: includes/engine/class-wpf-sm-admin.php:450
 msgid "Grouped products have no stock or price of their own."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:460
+#: includes/engine/class-wpf-sm-admin.php:453
 msgid "variation"
 msgstr ""
 
 #. translators: 1: field, 2: product type
-#: includes/engine/class-wpf-sm-admin.php:462
+#: includes/engine/class-wpf-sm-admin.php:455
 #, php-format
 msgid "%1$s cannot be set on this kind of product (%2$s)."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:464
+#: includes/engine/class-wpf-sm-admin.php:457
 msgid "Stock tracking will be turned on for this product."
 msgstr ""
 
 #. translators: %s: stock number
-#: includes/engine/class-wpf-sm-admin.php:467
+#: includes/engine/class-wpf-sm-admin.php:460
 #, php-format
 msgid "This product does not track stock, so the stock number %s is not saved. Turn on \"Track stock\" for it, or choose \"Turn tracking on\" in Settings."
 msgstr ""
 
 #. translators: %s: stock number
-#: includes/engine/class-wpf-sm-admin.php:470
+#: includes/engine/class-wpf-sm-admin.php:463
 #, php-format
 msgid "This variation uses the stock of its product, so the stock number %s is not saved. Put the number on the product's row, turn on \"Manage stock\" for the variation, or choose \"Turn tracking on\" in Settings."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:472
+#: includes/engine/class-wpf-sm-admin.php:465
 msgid "This product tracks stock, so its stock status follows the stock number. Change the stock instead."
 msgstr ""
 
 #. translators: 1: stock now, 2: number added
-#: includes/engine/class-wpf-sm-admin.php:475
+#: includes/engine/class-wpf-sm-admin.php:468
 #, php-format
 msgid "Stock goes below 0 (%1$s and %2$s)."
 msgstr ""
 
 #. translators: 1: sale price, 2: regular price
-#: includes/engine/class-wpf-sm-admin.php:478
+#: includes/engine/class-wpf-sm-admin.php:471
 #, php-format
 msgid "Sale price %1$s is not below the regular price %2$s, so WooCommerce removes the sale price."
 msgstr ""
 
 #. translators: 1: field, 2: percent
-#: includes/engine/class-wpf-sm-admin.php:481
+#: includes/engine/class-wpf-sm-admin.php:474
 #, php-format
 msgid "%1$s changes by %2$s%%."
 msgstr ""
 
 #. translators: 1: old stock, 2: new stock
-#: includes/engine/class-wpf-sm-admin.php:484
+#: includes/engine/class-wpf-sm-admin.php:477
 #, php-format
 msgid "Stock jumps from %1$s to %2$s."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:498
-#: includes/engine/class-wpf-sm-admin.php:730
-#: includes/engine/class-wpf-sm-admin.php:1359
+#: includes/engine/class-wpf-sm-admin.php:491
+#: includes/engine/class-wpf-sm-admin.php:720
+#: includes/engine/class-wpf-sm-admin.php:1355
 msgid "Ready"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:499
-#: includes/engine/class-wpf-sm-admin.php:1360
+#: includes/engine/class-wpf-sm-admin.php:492
+#: includes/engine/class-wpf-sm-admin.php:1356
 msgid "Check"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:500
-#: includes/engine/class-wpf-sm-admin.php:732
-#: includes/engine/class-wpf-sm-admin.php:906
-#: includes/engine/class-wpf-sm-admin.php:1361
+#: includes/engine/class-wpf-sm-admin.php:493
+#: includes/engine/class-wpf-sm-admin.php:722
+#: includes/engine/class-wpf-sm-admin.php:896
+#: includes/engine/class-wpf-sm-admin.php:1357
 msgid "Skipped"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:501
-#: includes/engine/class-wpf-sm-admin.php:733
-#: includes/engine/class-wpf-sm-admin.php:908
-#: includes/engine/class-wpf-sm-admin.php:1362
+#: includes/engine/class-wpf-sm-admin.php:494
+#: includes/engine/class-wpf-sm-admin.php:723
+#: includes/engine/class-wpf-sm-admin.php:898
+#: includes/engine/class-wpf-sm-admin.php:1358
 msgid "No change"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:502
-#: includes/engine/class-wpf-sm-admin.php:905
-#: includes/engine/class-wpf-sm-admin.php:1363
+#: includes/engine/class-wpf-sm-admin.php:495
+#: includes/engine/class-wpf-sm-admin.php:895
+#: includes/engine/class-wpf-sm-admin.php:1359
 msgid "Updated"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:503
-#: includes/engine/class-wpf-sm-admin.php:907
-#: includes/engine/class-wpf-sm-admin.php:1364
+#: includes/engine/class-wpf-sm-admin.php:496
+#: includes/engine/class-wpf-sm-admin.php:897
+#: includes/engine/class-wpf-sm-admin.php:1360
 msgid "Failed"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:518
+#: includes/engine/class-wpf-sm-admin.php:511
 msgid "Restore"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:520
+#: includes/engine/class-wpf-sm-admin.php:513
 msgid "Scheduled"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:522
+#: includes/engine/class-wpf-sm-admin.php:515
 msgid "From a link"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:524
+#: includes/engine/class-wpf-sm-admin.php:517
 msgid "Uploaded file"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:565
+#: includes/engine/class-wpf-sm-admin.php:555
 msgid "Update stock and prices from a spreadsheet"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:565
+#: includes/engine/class-wpf-sm-admin.php:555
 msgid "You see every change before it is saved, and you can undo it afterwards."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:569
+#: includes/engine/class-wpf-sm-admin.php:559
 msgid "Get your products as a spreadsheet."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:569
+#: includes/engine/class-wpf-sm-admin.php:559
 msgid "Download my products"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:570
+#: includes/engine/class-wpf-sm-admin.php:560
 msgid "Change stock or prices"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:570
+#: includes/engine/class-wpf-sm-admin.php:560
 msgid "in Excel, Google Sheets, Numbers or LibreOffice. Any column order works; columns you do not need can stay."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:571
+#: includes/engine/class-wpf-sm-admin.php:561
 msgid "Upload the file here."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:571
+#: includes/engine/class-wpf-sm-admin.php:561
 msgid "Nothing changes until you confirm the preview."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:576
+#: includes/engine/class-wpf-sm-admin.php:566
 msgid "Choose a file or drop it here"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:576
+#: includes/engine/class-wpf-sm-admin.php:566
 msgid ".xlsx, .xls or .csv"
 msgstr ""
 
 #. translators: %s: size like 64 MB
-#: includes/engine/class-wpf-sm-admin.php:578
+#: includes/engine/class-wpf-sm-admin.php:568
 #, php-format
 msgid "up to %s"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:580
+#: includes/engine/class-wpf-sm-admin.php:570
 msgid "Spreadsheet file (.xlsx, .xls or .csv)"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:581
-#: includes/engine/class-wpf-sm-admin.php:672
+#: includes/engine/class-wpf-sm-admin.php:571
+#: includes/engine/class-wpf-sm-admin.php:662
 msgid "Check the file"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:587
+#: includes/engine/class-wpf-sm-admin.php:577
 msgid "Recent updates"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:587
+#: includes/engine/class-wpf-sm-admin.php:577
 msgid "All updates and backups"
 msgstr ""
 
 #. translators: %s: number of rows
-#: includes/engine/class-wpf-sm-admin.php:600
+#: includes/engine/class-wpf-sm-admin.php:590
 msgid "Check the columns"
 msgstr ""
 
 #. translators: %s: number of rows
-#: includes/engine/class-wpf-sm-admin.php:600
+#: includes/engine/class-wpf-sm-admin.php:590
 #, php-format
 msgid "%s row"
 msgid_plural "%s rows"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/engine/class-wpf-sm-admin.php:606
+#: includes/engine/class-wpf-sm-admin.php:596
 msgid "We did not find column names we know, so the columns are read in the fixed order of earlier versions: A ID, B SKU, C regular price, D sale price, E stock, F stock status. Row 1 is skipped as a header row. Change any column below."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:609
-#: includes/engine/class-wpf-sm-admin.php:1229
+#: includes/engine/class-wpf-sm-admin.php:599
+#: includes/engine/class-wpf-sm-admin.php:1218
 msgid "Choose at least one column that finds products (ID, SKU or GTIN) and one column to update."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:614
+#: includes/engine/class-wpf-sm-admin.php:604
 msgid "Columns we found"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:616
+#: includes/engine/class-wpf-sm-admin.php:606
 msgid "Column"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:616
+#: includes/engine/class-wpf-sm-admin.php:606
 msgid "First rows"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:616
+#: includes/engine/class-wpf-sm-admin.php:606
 msgid "Use it for"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:619
+#: includes/engine/class-wpf-sm-admin.php:609
 msgid "Find the product by"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:620
+#: includes/engine/class-wpf-sm-admin.php:610
 msgid "Update"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:621
+#: includes/engine/class-wpf-sm-admin.php:611
 msgid "Show only"
 msgstr ""
 
 #. translators: %s: column letter
-#: includes/engine/class-wpf-sm-admin.php:634
+#: includes/engine/class-wpf-sm-admin.php:624
 #, php-format
 msgid "Use column %s for"
 msgstr ""
 
 #. translators: %s: column letter
-#: includes/engine/class-wpf-sm-admin.php:635
+#: includes/engine/class-wpf-sm-admin.php:625
 msgid "Do not use"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:655
+#: includes/engine/class-wpf-sm-admin.php:645
 msgid "Stock numbers in the file"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:658
-#: includes/engine/class-wpf-sm-admin.php:1128
+#: includes/engine/class-wpf-sm-admin.php:648
+#: includes/engine/class-wpf-sm-admin.php:1118
 msgid "Replace the stock"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:659
+#: includes/engine/class-wpf-sm-admin.php:649
 msgid "Add to the stock (goods received)"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:664
-#: includes/engine/class-wpf-sm-admin.php:1129
+#: includes/engine/class-wpf-sm-admin.php:654
+#: includes/engine/class-wpf-sm-admin.php:1119
 msgid "Same product in several rows"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:667
-#: includes/engine/class-wpf-sm-admin.php:1129
+#: includes/engine/class-wpf-sm-admin.php:657
+#: includes/engine/class-wpf-sm-admin.php:1119
 msgid "Use the last row"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:668
-#: includes/engine/class-wpf-sm-admin.php:1129
+#: includes/engine/class-wpf-sm-admin.php:658
+#: includes/engine/class-wpf-sm-admin.php:1119
 msgid "Add the stock numbers up"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:673
-#: includes/engine/class-wpf-sm-admin.php:755
+#: includes/engine/class-wpf-sm-admin.php:663
+#: includes/engine/class-wpf-sm-admin.php:745
 msgid "Cancel"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:701
+#: includes/engine/class-wpf-sm-admin.php:691
 msgid "Restoring the backup"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:701
+#: includes/engine/class-wpf-sm-admin.php:691
 msgid "Updating your products"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:701
+#: includes/engine/class-wpf-sm-admin.php:691
 msgid "Checking the file"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:708
+#: includes/engine/class-wpf-sm-admin.php:698
 msgid "Keep this page open until it finishes."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:712
+#: includes/engine/class-wpf-sm-admin.php:702
 msgid "Continue"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:724
+#: includes/engine/class-wpf-sm-admin.php:714
 msgid "Restore preview"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:724
+#: includes/engine/class-wpf-sm-admin.php:714
 msgid "Preview: nothing is saved yet"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:731
+#: includes/engine/class-wpf-sm-admin.php:721
 msgid "To check"
 msgstr ""
 
 #. translators: %s: number of products
-#: includes/engine/class-wpf-sm-admin.php:747
+#: includes/engine/class-wpf-sm-admin.php:737
 #, php-format
 msgid "Update %s product"
 msgid_plural "Update %s products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/engine/class-wpf-sm-admin.php:749
+#: includes/engine/class-wpf-sm-admin.php:739
 msgid "Nothing to update: no row changes a product."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:751
+#: includes/engine/class-wpf-sm-admin.php:741
 msgid "Download the preview"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:753
+#: includes/engine/class-wpf-sm-admin.php:743
 msgid "Change columns"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:766
+#: includes/engine/class-wpf-sm-admin.php:756
 msgid "Columns read in the fixed order of earlier versions (A ID, B SKU, C regular price, D sale price, E stock, F stock status); row 1 skipped."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:769
+#: includes/engine/class-wpf-sm-admin.php:759
 msgid "Stock numbers in the file are added to the current stock."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:775
+#: includes/engine/class-wpf-sm-admin.php:765
 msgid "No row matched a product, so products that are not in the file were left as they are."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:776
+#: includes/engine/class-wpf-sm-admin.php:766
 msgid "More than half of the rows did not match a product, so products that are not in the file were left as they are."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:812
+#: includes/engine/class-wpf-sm-admin.php:802
 msgid "Ready to update"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:813
+#: includes/engine/class-wpf-sm-admin.php:803
 msgid "Please check these rows"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:814
+#: includes/engine/class-wpf-sm-admin.php:804
 msgid "Skipped rows"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:815
+#: includes/engine/class-wpf-sm-admin.php:805
 msgid "Rows with no change"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:816
+#: includes/engine/class-wpf-sm-admin.php:806
 msgid "Updated products"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:817
+#: includes/engine/class-wpf-sm-admin.php:807
 msgid "Products that failed"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:819
+#: includes/engine/class-wpf-sm-admin.php:809
 msgid "All rows"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:833
+#: includes/engine/class-wpf-sm-admin.php:823
 msgid "No rows here."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:836
-#: includes/engine/class-wpf-sm-admin.php:1357
+#: includes/engine/class-wpf-sm-admin.php:826
+#: includes/engine/class-wpf-sm-admin.php:1353
 #: includes/engine/class-wpf-sm-ai.php:519
 msgid "Row"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:836
-#: includes/engine/class-wpf-sm-admin.php:1095
-#: includes/engine/class-wpf-sm-admin.php:1357
+#: includes/engine/class-wpf-sm-admin.php:826
+#: includes/engine/class-wpf-sm-admin.php:1085
+#: includes/engine/class-wpf-sm-admin.php:1353
 #: includes/engine/class-wpf-sm-ai.php:751
 msgid "Product"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:836
-#: includes/engine/class-wpf-sm-admin.php:1357
+#: includes/engine/class-wpf-sm-admin.php:826
+#: includes/engine/class-wpf-sm-admin.php:1353
 msgid "What changes"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:836
+#: includes/engine/class-wpf-sm-admin.php:826
 msgid "Status"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:882
+#: includes/engine/class-wpf-sm-admin.php:872
 msgid "Backup restored"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:882
+#: includes/engine/class-wpf-sm-admin.php:872
 msgid "Update finished"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:884
+#: includes/engine/class-wpf-sm-admin.php:874
 msgid "This update failed."
 msgstr ""
 
 #. translators: %s: number
-#: includes/engine/class-wpf-sm-admin.php:887
+#: includes/engine/class-wpf-sm-admin.php:877
 #, php-format
 msgid "%s product updated."
 msgid_plural "%s products updated."
@@ -651,7 +651,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number
-#: includes/engine/class-wpf-sm-admin.php:890
+#: includes/engine/class-wpf-sm-admin.php:880
 #, php-format
 msgid "%s row skipped."
 msgid_plural "%s rows skipped."
@@ -659,31 +659,31 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number
-#: includes/engine/class-wpf-sm-admin.php:894
+#: includes/engine/class-wpf-sm-admin.php:884
 #, php-format
 msgid "%s product failed."
 msgid_plural "%s products failed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/engine/class-wpf-sm-admin.php:899
+#: includes/engine/class-wpf-sm-admin.php:889
 msgid "This update was undone."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:899
+#: includes/engine/class-wpf-sm-admin.php:889
 msgid "See the restore"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:915
+#: includes/engine/class-wpf-sm-admin.php:905
 msgid "Update another file"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:916
+#: includes/engine/class-wpf-sm-admin.php:906
 msgid "Download the report"
 msgstr ""
 
 #. translators: %s: number of products
-#: includes/engine/class-wpf-sm-admin.php:934
+#: includes/engine/class-wpf-sm-admin.php:924
 #, php-format
 msgid "Put %s product back the way it was before this update?"
 msgid_plural "Put %s products back the way they were before this update?"
@@ -691,59 +691,59 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products
-#: includes/engine/class-wpf-sm-admin.php:934
+#: includes/engine/class-wpf-sm-admin.php:924
 msgid "Undo this restore"
 msgstr ""
 
 #. translators: %s: number of products
-#: includes/engine/class-wpf-sm-admin.php:934
+#: includes/engine/class-wpf-sm-admin.php:924
 msgid "Undo this update"
 msgstr ""
 
 #. translators: %s: number of days
-#: includes/engine/class-wpf-sm-admin.php:947
+#: includes/engine/class-wpf-sm-admin.php:937
 msgid "Updates and backups"
 msgstr ""
 
 #. translators: %s: number of days
-#: includes/engine/class-wpf-sm-admin.php:947
+#: includes/engine/class-wpf-sm-admin.php:937
 #, php-format
 msgid "Every update saves the old values first. Backups are kept for %s day (Settings)."
 msgid_plural "Every update saves the old values first. Backups are kept for %s days (Settings)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/engine/class-wpf-sm-admin.php:952
+#: includes/engine/class-wpf-sm-admin.php:942
 msgid "No updates yet. Your first update and its backup will show here."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:973
+#: includes/engine/class-wpf-sm-admin.php:963
 msgid "When"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:973
+#: includes/engine/class-wpf-sm-admin.php:963
 msgid "File"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:973
-#: includes/engine/class-wpf-sm-admin.php:1357
+#: includes/engine/class-wpf-sm-admin.php:963
+#: includes/engine/class-wpf-sm-admin.php:1353
 msgid "Result"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:973
+#: includes/engine/class-wpf-sm-admin.php:963
 msgid "Backup"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:973
+#: includes/engine/class-wpf-sm-admin.php:963
 msgid "Actions"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:976
+#: includes/engine/class-wpf-sm-admin.php:966
 msgid "Schedule"
 msgstr ""
 
 #. translators: %s: number
-#: includes/engine/class-wpf-sm-admin.php:983
+#: includes/engine/class-wpf-sm-admin.php:973
 #, php-format
 msgid "%s updated"
 msgid_plural "%s updated"
@@ -751,246 +751,246 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number
-#: includes/engine/class-wpf-sm-admin.php:986
+#: includes/engine/class-wpf-sm-admin.php:976
 #, php-format
 msgid "%s skipped"
 msgid_plural "%s skipped"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/engine/class-wpf-sm-admin.php:991
+#: includes/engine/class-wpf-sm-admin.php:981
 msgid "Undone"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:993
+#: includes/engine/class-wpf-sm-admin.php:983
 msgid "None"
 msgstr ""
 
 #. translators: %s: date
-#: includes/engine/class-wpf-sm-admin.php:996
+#: includes/engine/class-wpf-sm-admin.php:986
 #, php-format
 msgid "Kept until %s"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:998
+#: includes/engine/class-wpf-sm-admin.php:988
 msgid "Report"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1013
+#: includes/engine/class-wpf-sm-admin.php:1003
 msgid "Download your products as a spreadsheet"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1013
+#: includes/engine/class-wpf-sm-admin.php:1003
 msgid "Variations come as their own rows under their product. Low stock rows are amber and out of stock rows are red. Change stock or prices, then upload the file on Update stock."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1017
+#: includes/engine/class-wpf-sm-admin.php:1007
 msgid "Which products"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1018
+#: includes/engine/class-wpf-sm-admin.php:1008
 msgid "Category"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1023
+#: includes/engine/class-wpf-sm-admin.php:1013
 msgid "All categories"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1029
-#: includes/engine/class-wpf-sm-admin.php:1095
-#: includes/engine/class-wpf-sm-admin.php:1558
+#: includes/engine/class-wpf-sm-admin.php:1019
+#: includes/engine/class-wpf-sm-admin.php:1085
+#: includes/engine/class-wpf-sm-admin.php:1554
 #: includes/engine/class-wpf-sm-export.php:31
 #: includes/engine/class-wpf-sm-fields.php:57
 msgid "Stock"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1029
+#: includes/engine/class-wpf-sm-admin.php:1019
 msgid "Any stock"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1029
+#: includes/engine/class-wpf-sm-admin.php:1019
 msgid "Low or out of stock"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1033
+#: includes/engine/class-wpf-sm-admin.php:1023
 #: includes/engine/class-wpf-sm-export.php:34
 msgid "Type"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1033
+#: includes/engine/class-wpf-sm-admin.php:1023
 msgid "All types"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1037
+#: includes/engine/class-wpf-sm-admin.php:1027
 msgid "Name or SKU contains"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1038
+#: includes/engine/class-wpf-sm-admin.php:1028
 msgid "Columns"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1042
-#: includes/engine/class-wpf-sm-admin.php:1085
+#: includes/engine/class-wpf-sm-admin.php:1032
+#: includes/engine/class-wpf-sm-admin.php:1075
 msgid "Download .xlsx"
 msgstr ""
 
 #. translators: %s: number
-#: includes/engine/class-wpf-sm-admin.php:1076
+#: includes/engine/class-wpf-sm-admin.php:1066
 #, php-format
 msgid "Products that track stock and are at or under their low stock level (%s for products without their own level). Sales come from WooCommerce orders."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1078
-#: includes/engine/class-wpf-sm-admin.php:1084
+#: includes/engine/class-wpf-sm-admin.php:1068
+#: includes/engine/class-wpf-sm-admin.php:1074
 msgid "Show"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1079
+#: includes/engine/class-wpf-sm-admin.php:1069
 msgid "Low and out of stock"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1079
-#: includes/engine/class-wpf-sm-admin.php:1098
+#: includes/engine/class-wpf-sm-admin.php:1069
+#: includes/engine/class-wpf-sm-admin.php:1088
 msgid "Out of stock"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1079
+#: includes/engine/class-wpf-sm-admin.php:1069
 msgid "Everything that tracks stock"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1082
+#: includes/engine/class-wpf-sm-admin.php:1072
 msgid "Sales of the last (days)"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1083
+#: includes/engine/class-wpf-sm-admin.php:1073
 msgid "Reorder enough for (days)"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1090
+#: includes/engine/class-wpf-sm-admin.php:1080
 msgid "Nothing is low on stock. Products show here when their stock reaches their low stock level."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1095
-#: includes/engine/class-wpf-sm-admin.php:1558
+#: includes/engine/class-wpf-sm-admin.php:1085
+#: includes/engine/class-wpf-sm-admin.php:1554
 #: includes/engine/class-wpf-sm-export.php:36
 #: includes/engine/class-wpf-sm-fields.php:81
 msgid "Low stock level"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1095
-#: includes/engine/class-wpf-sm-admin.php:1558
+#: includes/engine/class-wpf-sm-admin.php:1085
+#: includes/engine/class-wpf-sm-admin.php:1554
 msgid "Sold"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1095
-#: includes/engine/class-wpf-sm-admin.php:1558
+#: includes/engine/class-wpf-sm-admin.php:1085
+#: includes/engine/class-wpf-sm-admin.php:1554
 msgid "Days left"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1095
-#: includes/engine/class-wpf-sm-admin.php:1558
+#: includes/engine/class-wpf-sm-admin.php:1085
+#: includes/engine/class-wpf-sm-admin.php:1554
 msgid "Reorder"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1111
+#: includes/engine/class-wpf-sm-admin.php:1101
 msgid "Days left = stock divided by daily sales. Reorder = what the sales of the chosen period need for the days you aim for, minus the stock."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1124
+#: includes/engine/class-wpf-sm-admin.php:1114
 msgid "Defaults for every update. You can change the stock choices for one file on its column step."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1128
+#: includes/engine/class-wpf-sm-admin.php:1118
 msgid "Stock numbers in a file"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1128
+#: includes/engine/class-wpf-sm-admin.php:1118
 msgid "Add to the stock"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1130
+#: includes/engine/class-wpf-sm-admin.php:1120
 msgid "A stock number for a product that does not track stock"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1130
+#: includes/engine/class-wpf-sm-admin.php:1120
 msgid "Skip the number"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1130
+#: includes/engine/class-wpf-sm-admin.php:1120
 msgid "Turn tracking on"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1130
+#: includes/engine/class-wpf-sm-admin.php:1120
 msgid "WooCommerce ignores stock numbers on products that do not track stock."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1131
+#: includes/engine/class-wpf-sm-admin.php:1121
 msgid "A regular price of 0"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1131
+#: includes/engine/class-wpf-sm-admin.php:1121
 msgid "Keep the current price"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1131
+#: includes/engine/class-wpf-sm-admin.php:1121
 msgid "Save 0"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1132
+#: includes/engine/class-wpf-sm-admin.php:1122
 msgid "Ask me to check prices that change by more than (percent)"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1133
+#: includes/engine/class-wpf-sm-admin.php:1123
 msgid "Keep backups for (days)"
 msgstr ""
 
 #. translators: %s: WooCommerce's low stock number
-#: includes/engine/class-wpf-sm-admin.php:1136
+#: includes/engine/class-wpf-sm-admin.php:1126
 msgid "Low stock level for products without their own"
 msgstr ""
 
 #. translators: %s: WooCommerce's low stock number
-#: includes/engine/class-wpf-sm-admin.php:1136
+#: includes/engine/class-wpf-sm-admin.php:1126
 #, php-format
 msgid "Leave empty to use WooCommerce's setting (%s). Each product can have its own level in its Inventory tab or in the \"Low stock level\" column."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1137
+#: includes/engine/class-wpf-sm-admin.php:1127
 msgid "Low stock: sales of the last (days)"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1138
+#: includes/engine/class-wpf-sm-admin.php:1128
 msgid "Low stock: reorder enough for (days)"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1140
+#: includes/engine/class-wpf-sm-admin.php:1130
 msgid "Save"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1184
+#: includes/engine/class-wpf-sm-admin.php:1174
 msgid "Choose a file first."
 msgstr ""
 
 #. translators: %s: size
-#: includes/engine/class-wpf-sm-admin.php:1188
+#: includes/engine/class-wpf-sm-admin.php:1178
 #, php-format
 msgid "The file is larger than this site accepts (%s). Save it as .csv, or split it."
 msgstr ""
 
 #. translators: %s: size
-#: includes/engine/class-wpf-sm-admin.php:1188
+#: includes/engine/class-wpf-sm-admin.php:1178
 msgid "The file did not arrive. Try again."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1195
+#: includes/engine/class-wpf-sm-admin.php:1185
 msgid "Choose an .xlsx, .xls or .csv file."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1208
+#: includes/engine/class-wpf-sm-admin.php:1197
 msgid "This update no longer exists. Upload the file again."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1211
+#: includes/engine/class-wpf-sm-admin.php:1200
 msgid "This update is already saved, so its columns cannot change. To change it, undo it on the Backups tab and upload the file again."
 msgstr ""
 
@@ -1000,46 +1000,46 @@ msgstr ""
 msgid "This preview is no longer open."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1282
+#: includes/engine/class-wpf-sm-admin.php:1281
 msgid "Cancelled. Nothing was changed."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1348
+#: includes/engine/class-wpf-sm-admin.php:1344
 msgid "This update no longer exists."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1357
+#: includes/engine/class-wpf-sm-admin.php:1353
 #: includes/engine/class-wpf-sm-fields.php:42
 msgid "Product ID"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1357
-#: includes/engine/class-wpf-sm-admin.php:1558
+#: includes/engine/class-wpf-sm-admin.php:1353
+#: includes/engine/class-wpf-sm-admin.php:1554
 #: includes/engine/class-wpf-sm-export.php:28
 #: includes/engine/class-wpf-sm-fields.php:47
 msgid "SKU"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1357
+#: includes/engine/class-wpf-sm-admin.php:1353
 msgid "Notes"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1427
+#: includes/engine/class-wpf-sm-admin.php:1423
 msgid "Settings saved."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1511
+#: includes/engine/class-wpf-sm-admin.php:1507
 #: includes/engine/class-wpf-sm-export.php:129
 #: includes/engine/class-wpf-sm-xlsx.php:194
 msgid "The export expired. Start it again."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1558
+#: includes/engine/class-wpf-sm-admin.php:1554
 #: includes/engine/class-wpf-sm-export.php:27
 msgid "ID"
 msgstr ""
 
-#: includes/engine/class-wpf-sm-admin.php:1558
+#: includes/engine/class-wpf-sm-admin.php:1554
 #: includes/engine/class-wpf-sm-export.php:33
 msgid "Name"
 msgstr ""
@@ -1201,20 +1201,20 @@ msgstr ""
 msgid "The update could not be saved in the database."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-engine.php:975
+#: includes/engine/class-wpf-sm-engine.php:978
 msgid "The product no longer exists."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-engine.php:1074
+#: includes/engine/class-wpf-sm-engine.php:1077
 msgid "The backup of this update is no longer kept."
 msgstr ""
 
-#: includes/engine/class-wpf-sm-engine.php:1090
+#: includes/engine/class-wpf-sm-engine.php:1093
 msgid "This update did not change any product, so there is nothing to restore."
 msgstr ""
 
 #. translators: %s: name of the file of the update being undone
-#: includes/engine/class-wpf-sm-engine.php:1094
+#: includes/engine/class-wpf-sm-engine.php:1097
 #, php-format
 msgid "Restore: %s"
 msgstr ""

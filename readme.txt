@@ -4,7 +4,7 @@ Tags: stock, inventory, excel, csv, woocommerce
 Requires at least: 6.2
 Requires PHP: 8.1
 Tested up to: 7.2
-Stable tag: 4.1.2
+Stable tag: 4.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,10 @@ This plugin can use WPFactory AI (https://ai.wpfactory.com), a service by WPFact
 What Stock Manager sends, only when you click an AI button: for "Match columns with AI", the column names and the first 3 rows of your file; for "Suggest matches with AI", the codes and names of rows that did not match and up to 15 similar products from your store (ID, SKU, name) per row; for "Suggest reorder with AI", product names, stock, low stock levels and weekly units sold. No customer or order details are sent.
 
 == Changelog ==
+
+= 4.1.3 - 28/12/2026 =
+* Security - Opening an update screen link never changes an update: going back to the columns step now has its own protected button.
+* Security - CSV exports keep cells that start with =, +, - or @ as text in Excel, and the import reads them back as they were.
 
 = 4.1.2 - 27/12/2026 =
 * Fix - AI on the columns step: "Check the file" and the column menus work when the "Match columns with AI" button shows.
