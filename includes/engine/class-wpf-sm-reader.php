@@ -319,7 +319,7 @@ if ( ! class_exists( 'WPF_SM_Reader' ) ) :
 						if ( '' !== $c && ! preg_match( '//u', $c ) && function_exists( 'mb_convert_encoding' ) ) { // Not valid UTF-8 (seems_utf8() is deprecated since WordPress 6.9).
 							$c = mb_convert_encoding( $c, 'UTF-8', 'Windows-1252' );
 						}
-						return $c;
+						return preg_match( "/^'[=+\-@\t\r]/", $c ) ? substr( $c, 1 ) : $c; // The ' our own CSV files put before a text (WPF_SM_Xlsx::csv_safe()).
 					},
 					$r
 				);

@@ -53,7 +53,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 					return $this->is_screen() ? $c . ' wpf-sm-screen' : $c;
 				}
 			);
-			foreach ( array( 'upload', 'columns', 'confirm', 'cancel', 'continue', 'restore', 'report', 'settings', 'export', 'export_download', 'lowstock_download' ) as $a ) {
+			foreach ( array( 'upload', 'columns', 'reopen', 'confirm', 'cancel', 'continue', 'restore', 'report', 'settings', 'export', 'export_download', 'lowstock_download' ) as $a ) {
 				add_action( 'admin_post_wpf_sm_' . $a, array( $this, 'handle_' . $a ) );
 			}
 			add_action( 'wp_ajax_wpf_sm_step', array( $this, 'ajax_step' ) );
@@ -298,24 +298,17 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		}
 
 		/**
-		 * Nonce and capability for admin-post handlers.
+		 * Capability and nonce for admin-post handlers, before anything of the request is read.
 		 *
 		 * @param string $action Action.
+		 * @return int Run id of the request, 0 when it has none.
 		 */
 		protected function guard( $action ) {
 			if ( ! current_user_can( self::cap() ) ) {
 				wp_die( esc_html__( 'You cannot do this.', 'products-stock-manager-with-excel' ), 403 );
 			}
 			check_admin_referer( 'wpf_sm_' . $action );
-		}
-
-		/**
-		 * Run id from the request.
-		 *
-		 * @return int
-		 */
-		protected function req_run() {
-			return isset( $_REQUEST['run'] ) ? absint( $_REQUEST['run'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- an id cast with absint(); handlers that change data check their nonce in guard().
+			return isset( $_REQUEST['run'] ) ? absint( $_REQUEST['run'] ) : 0;
 		}
 
 		/* ------------------------------------------------------------------------------------------------------ */
@@ -533,14 +526,11 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * Update tab: start screen or a run.
 		 */
 		protected function view_import() {
-			$id  = $this->req_run();
+			$id  = isset( $_GET['run'] ) ? absint( $_GET['run'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which update to show; this screen changes nothing.
 			$run = $id ? WPF_SM_Runs::get( $id ) : null;
 			if ( ! $run ) {
 				$this->view_start();
 				return;
-			}
-			if ( 'planned' === $run['state'] && ! empty( $_GET['columns'] ) && 'restore' !== $run['source'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen parameter, sanitized; nothing is saved.
-				$run = WPF_SM_Runs::update( $run['id'], array( 'state' => 'new' ) );
 			}
 			switch ( $run['state'] ) {
 				case 'new':
@@ -750,7 +740,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			}
 			echo '<a class="wpf-sm-btn secondary" href="' . esc_url( $this->post_url( 'report', array( 'run' => $run['id'] ) ) ) . '">' . esc_html__( 'Download the preview', 'products-stock-manager-with-excel' ) . '</a>';
 			if ( 'restore' !== $run['source'] ) {
-				echo '<a class="wpf-sm-btn text" href="' . esc_url( $this->url( array( 'tab' => 'import', 'run' => $run['id'], 'columns' => 1 ) ) ) . '" data-columns>' . esc_html__( 'Change columns', 'products-stock-manager-with-excel' ) . '</a>';
+				echo '<a class="wpf-sm-btn text" href="' . esc_url( $this->post_url( 'reopen', array( 'run' => $run['id'] ) ) ) . '" data-columns>' . esc_html__( 'Change columns', 'products-stock-manager-with-excel' ) . '</a>';
 			}
 			echo '<a class="wpf-sm-btn text" href="' . esc_url( $this->post_url( 'cancel', array( 'run' => $run['id'] ) ) ) . '">' . esc_html__( 'Cancel', 'products-stock-manager-with-excel' ) . '</a>';
 			echo '</div></form>';
@@ -1201,8 +1191,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * Columns confirmed.
 		 */
 		public function handle_columns() {
-			$this->guard( 'columns' );
-			$id  = $this->req_run();
+			$id  = $this->guard( 'columns' );
 			$run = WPF_SM_Runs::get( $id );
 			if ( ! $run ) {
 				$this->back( $this->url( array( 'tab' => 'import' ) ), 'bad', __( 'This update no longer exists. Upload the file again.', 'products-stock-manager-with-excel' ) );
@@ -1233,6 +1222,18 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		}
 
 		/**
+		 * Back from the preview to the columns step.
+		 */
+		public function handle_reopen() {
+			$id  = $this->guard( 'reopen' );
+			$run = WPF_SM_Runs::get( $id );
+			if ( $run && 'planned' === $run['state'] && 'restore' !== $run['source'] ) {
+				WPF_SM_Runs::update( $id, array( 'state' => 'new' ) );
+			}
+			$this->back( $this->url( array( 'tab' => 'import', 'run' => $id ) ) );
+		}
+
+		/**
 		 * Run choices posted on the columns step.
 		 *
 		 * @return array
@@ -1259,8 +1260,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * Confirm the preview.
 		 */
 		public function handle_confirm() {
-			$this->guard( 'confirm' );
-			$id  = $this->req_run();
+			$id  = $this->guard( 'confirm' );
 			$run = WPF_SM_Runs::get( $id );
 			if ( ! $run || 'planned' !== $run['state'] ) {
 				$this->back( $this->url( array( 'tab' => 'import' ) ), 'bad', __( 'This preview is no longer open.', 'products-stock-manager-with-excel' ) );
@@ -1273,8 +1273,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * Cancel a run that was not written.
 		 */
 		public function handle_cancel() {
-			$this->guard( 'cancel' );
-			$id  = $this->req_run();
+			$id  = $this->guard( 'cancel' );
 			$run = WPF_SM_Runs::get( $id );
 			if ( $run && ! in_array( $run['state'], array( 'writing', 'done', 'failed' ), true ) ) {
 				WPF_SM_Runs::delete( $id );
@@ -1286,8 +1285,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * One step without JavaScript.
 		 */
 		public function handle_continue() {
-			$this->guard( 'continue' );
-			$id = $this->req_run();
+			$id = $this->guard( 'continue' );
 			$this->advance( $id );
 			$this->back( $this->url( array( 'tab' => 'import', 'run' => $id ) ) );
 		}
@@ -1315,7 +1313,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 			if ( ! current_user_can( self::cap() ) ) {
 				wp_send_json_error( array( 'message' => __( 'You cannot do this.', 'products-stock-manager-with-excel' ) ), 403 );
 			}
-			$run = $this->advance( $this->req_run() );
+			$run = $this->advance( isset( $_POST['run'] ) ? absint( $_POST['run'] ) : 0 );
 			wp_send_json_success(
 				array(
 					'state'    => $run['state'],
@@ -1329,8 +1327,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * Undo an update (one click, then it runs).
 		 */
 		public function handle_restore() {
-			$this->guard( 'restore' );
-			$new = WPF_SM_Engine::make_restore( $this->req_run() );
+			$new = WPF_SM_Engine::make_restore( $this->guard( 'restore' ) );
 			if ( is_wp_error( $new ) ) {
 				$this->back( $this->url( array( 'tab' => 'backups' ) ), 'bad', $new->get_error_message() );
 			}
@@ -1342,8 +1339,7 @@ if ( ! class_exists( 'WPF_SM_Admin' ) ) :
 		 * Report as CSV: every row, what changed, why skipped.
 		 */
 		public function handle_report() {
-			$this->guard( 'report' );
-			$run = WPF_SM_Runs::get( $this->req_run() );
+			$run = WPF_SM_Runs::get( $this->guard( 'report' ) );
 			if ( ! $run ) {
 				wp_die( esc_html__( 'This update no longer exists.', 'products-stock-manager-with-excel' ) );
 			}

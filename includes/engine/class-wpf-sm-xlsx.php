@@ -230,6 +230,17 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 		}
 
 		/**
+		 * A CSV cell a spreadsheet reads as text: a leading = + - @ would run as a formula. Numbers stay numbers.
+		 *
+		 * @param string $v Cell.
+		 * @return string
+		 */
+		public static function csv_safe( $v ) {
+			$v = (string) $v;
+			return ( '' !== $v && in_array( $v[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) && ! is_numeric( $v ) ) ? "'" . $v : $v;
+		}
+
+		/**
 		 * CSV fallback (UTF-8 with BOM so Excel opens accents right).
 		 *
 		 * @param string $token Token.
@@ -253,7 +264,7 @@ if ( ! class_exists( 'WPF_SM_Xlsx' ) ) :
 				for ( $i = 0; $i < count( $state['header'] ); $i++ ) { // phpcs:ignore Generic.CodeAnalysis.ForLoopWithTestFunctionCall.NotAllowed -- the header has a handful of cells.
 					$line[] = isset( $cells[ $i ] ) ? $cells[ $i ] : '';
 				}
-				fputcsv( $fh, $line, ',', '"', '\\' );
+				fputcsv( $fh, array_map( array( __CLASS__, 'csv_safe' ), $line ), ',', '"', '\\' );
 			}
 			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed file I/O in the plugin's own folder or php://output; WP_Filesystem cannot stream.
 			wp_delete_file( self::path( $token, 'rows' ) );
